@@ -1,0 +1,1818 @@
+  [1m[35m (3.0ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" varchar NOT NULL PRIMARY KEY) /*application='PrivatePosts'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" varchar NOT NULL PRIMARY KEY, "value" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='PrivatePosts'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.2ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='PrivatePosts'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (0.2ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2026-12-06 21:12:49.226210', '2026-12-06 21:12:49.226213') RETURNING "key" /*application='PrivatePosts'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='PrivatePosts'*/[0m
+Started GET "/animals" for ::1 at 2026-12-06 16:14:15 -0500
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='PrivatePosts'*/[0m
+  
+ActionController::RoutingError (No route matches [GET] "/animals"):
+  
+Started GET "/favicon.ico" for ::1 at 2026-12-06 16:14:16 -0500
+  
+ActionController::RoutingError (No route matches [GET] "/favicon.ico"):
+  
+Started GET "/animals/new" for ::1 at 2026-12-06 16:14:18 -0500
+  
+ActionController::RoutingError (No route matches [GET] "/animals/new"):
+  
+Started GET "/Private_Posts" for ::1 at 2026-12-06 16:14:33 -0500
+  
+ActionController::RoutingError (No route matches [GET] "/Private_Posts"):
+  
+Started GET "/" for ::1 at 2026-12-06 16:14:44 -0500
+Processing by Rails::WelcomeController#index as HTML
+  Rendering C:/Ruby40-x64/lib/ruby/gems/4.0.0/gems/railties-8.1.4.1/lib/rails/templates/rails/welcome/index.html.erb
+  Rendered C:/Ruby40-x64/lib/ruby/gems/4.0.0/gems/railties-8.1.4.1/lib/rails/templates/rails/welcome/index.html.erb (Duration: 0.6ms | GC: 0.0ms)
+Completed 200 OK in 36ms (Views: 8.4ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for ::1 at 2026-12-06 16:18:30 -0500
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='PrivatePosts'*/[0m
+Processing by Rails::WelcomeController#index as HTML
+  Rendering C:/Ruby40-x64/lib/ruby/gems/4.0.0/gems/railties-8.1.4.1/lib/rails/templates/rails/welcome/index.html.erb
+  Rendered C:/Ruby40-x64/lib/ruby/gems/4.0.0/gems/railties-8.1.4.1/lib/rails/templates/rails/welcome/index.html.erb (Duration: 1.5ms | GC: 0.0ms)
+Completed 200 OK in 43ms (Views: 9.4ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+  [1m[36mActiveRecord::InternalMetadata Load (0.2ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='PrivatePosts'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='PrivatePosts'*/[0m
+Migrating to CreateUsers (20261206211908)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PrivatePosts'*/[0m
+  [1m[35m (2.0ms)[0m  [1m[35mCREATE TABLE "users" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "name" varchar, "email" varchar, "password_digest" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='PrivatePosts'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20261206211908') RETURNING "version" /*application='PrivatePosts'*/[0m
+  [1m[36mTRANSACTION (3.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PrivatePosts'*/[0m
+Migrating to CreatePosts (20261206211926)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='PrivatePosts'*/[0m
+  [1m[35m (1.7ms)[0m  [1m[35mCREATE TABLE "posts" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "title" varchar, "body" text, "user_id" integer NOT NULL, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_5b5ddfd518"
+FOREIGN KEY ("user_id")
+  REFERENCES "users" ("id")
+) /*application='PrivatePosts'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_posts_on_user_id" ON "posts" ("user_id") /*application='PrivatePosts'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20261206211926') RETURNING "version" /*application='PrivatePosts'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='PrivatePosts'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='PrivatePosts'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.2ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='PrivatePosts'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='PrivatePosts'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='PrivatePosts'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='PrivatePosts'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='PrivatePosts'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='PrivatePosts'*/[0m
+Started GET "/" for ::1 at 2026-12-10 14:02:30 -0500
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='PrivatePosts'*/[0m
+Processing by PostsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering posts/index.html.erb within layouts/application
+  [1m[36mPost Load (2.7ms)[0m  [1m[34mSELECT "posts".* FROM "posts" /*action='index',application='PrivatePosts',controller='posts'*/[0m
+  ↳ app/views/posts/index.html.erb:9
+  Rendered posts/index.html.erb within layouts/application (Duration: 8.6ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 44.0ms | GC: 0.0ms)
+Completed 200 OK in 325ms (Views: 57.8ms | ActiveRecord: 3.9ms (1 query, 0 cached) | GC: 46.9ms)
+
+
+Started GET "/" for ::1 at 2026-12-10 14:22:29 -0500
+Processing by PostsController#index as HTML
+Completed 404 Not Found in 17ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+  
+AbstractController::ActionNotFound (The update action could not be found for the :set_post
+callback on PostsController, but it is listed in the controller's
+:only option.
+
+Raising for missing callback actions is a new default in Rails 7.1, if you'd
+like to turn this off you can delete the option from the environment configurations
+or set `config.action_controller.raise_on_missing_callback_actions` to `false`.
+):
+  
+actionpack (8.1.4.1) lib/abstract_controller/callbacks.rb:64:in 'AbstractController::Callbacks::ActionFilter#match?'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:385:in 'block in ActiveSupport::Callbacks::CallTemplate::ObjectCall#make_lambda'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:178:in 'block in ActiveSupport::Callbacks::Filters::Before#call'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:178:in 'Array#all?'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:178:in 'ActiveSupport::Callbacks::Filters::Before#call'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:560:in 'block in ActiveSupport::Callbacks::CallbackSequence#invoke_before'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:560:in 'Array#each'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:560:in 'ActiveSupport::Callbacks::CallbackSequence#invoke_before'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:119:in 'block in ActiveSupport::Callbacks#run_callbacks'
+turbo-rails (2.0.23) lib/turbo-rails.rb:24:in 'Turbo.with_request_id'
+turbo-rails (2.0.23) app/controllers/concerns/turbo/request_id_tracking.rb:10:in 'Turbo::RequestIdTracking#turbo_tracking_request_id'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:130:in 'block in ActiveSupport::Callbacks#run_callbacks'
+actiontext (8.1.4.1) lib/action_text/rendering.rb:24:in 'ActionText::Rendering::ClassMethods#with_renderer'
+actiontext (8.1.4.1) lib/action_text/engine.rb:72:in 'block (4 levels) in <class:Engine>'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:130:in 'BasicObject#instance_exec'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:130:in 'block in ActiveSupport::Callbacks#run_callbacks'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:141:in 'ActiveSupport::Callbacks#run_callbacks'
+actionpack (8.1.4.1) lib/abstract_controller/callbacks.rb:266:in 'AbstractController::Callbacks#process_action'
+actionpack (8.1.4.1) lib/action_controller/metal/rescue.rb:36:in 'ActionController::Rescue#process_action'
+actionpack (8.1.4.1) lib/action_controller/metal/instrumentation.rb:76:in 'block in ActionController::Instrumentation#process_action'
+activesupport (8.1.4.1) lib/active_support/notifications.rb:210:in 'block in ActiveSupport::Notifications.instrument'
+activesupport (8.1.4.1) lib/active_support/notifications/instrumenter.rb:58:in 'ActiveSupport::Notifications::Instrumenter#instrument'
+activesupport (8.1.4.1) lib/active_support/notifications.rb:210:in 'ActiveSupport::Notifications.instrument'
+actionpack (8.1.4.1) lib/action_controller/metal/instrumentation.rb:75:in 'ActionController::Instrumentation#process_action'
+actionpack (8.1.4.1) lib/action_controller/metal/params_wrapper.rb:259:in 'ActionController::ParamsWrapper#process_action'
+activerecord (8.1.4.1) lib/active_record/railties/controller_runtime.rb:39:in 'ActiveRecord::Railties::ControllerRuntime#process_action'
+actionpack (8.1.4.1) lib/abstract_controller/base.rb:154:in 'AbstractController::Base#process'
+actionview (8.1.4.1) lib/action_view/rendering.rb:40:in 'ActionView::Rendering#process'
+actionpack (8.1.4.1) lib/action_controller/metal.rb:252:in 'ActionController::Metal#dispatch'
+actionpack (8.1.4.1) lib/action_controller/metal.rb:335:in 'ActionController::Metal.dispatch'
+actionpack (8.1.4.1) lib/action_dispatch/routing/route_set.rb:65:in 'ActionDispatch::Routing::RouteSet::Dispatcher#dispatch'
+actionpack (8.1.4.1) lib/action_dispatch/routing/route_set.rb:50:in 'ActionDispatch::Routing::RouteSet::Dispatcher#serve'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:35:in 'block in ActionDispatch::Journey::Router#serve'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:86:in 'block in ActionDispatch::Journey::Router#recognize'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:66:in 'Array#each'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:66:in 'ActionDispatch::Journey::Router#recognize'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:31:in 'ActionDispatch::Journey::Router#serve'
+actionpack (8.1.4.1) lib/action_dispatch/routing/route_set.rb:906:in 'ActionDispatch::Routing::RouteSet#call'
+railties (8.1.4.1) lib/rails/engine/lazy_route_set.rb:93:in 'Rails::Engine::LazyRouteSet#call'
+rack (3.2.9) lib/rack/tempfile_reaper.rb:20:in 'Rack::TempfileReaper#call'
+rack (3.2.9) lib/rack/etag.rb:29:in 'Rack::ETag#call'
+rack (3.2.9) lib/rack/conditional_get.rb:31:in 'Rack::ConditionalGet#call'
+rack (3.2.9) lib/rack/head.rb:15:in 'Rack::Head#call'
+actionpack (8.1.4.1) lib/action_dispatch/http/content_security_policy.rb:38:in 'ActionDispatch::ContentSecurityPolicy::Middleware#call'
+rack-session (2.1.2) lib/rack/session/abstract/id.rb:274:in 'Rack::Session::Abstract::Persisted#context'
+rack-session (2.1.2) lib/rack/session/abstract/id.rb:268:in 'Rack::Session::Abstract::Persisted#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/cookies.rb:723:in 'ActionDispatch::Cookies#call'
+activerecord (8.1.4.1) lib/active_record/migration.rb:671:in 'ActiveRecord::Migration::CheckPending#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/callbacks.rb:31:in 'block in ActionDispatch::Callbacks#call'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:101:in 'ActiveSupport::Callbacks#run_callbacks'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/callbacks.rb:30:in 'ActionDispatch::Callbacks#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/actionable_exceptions.rb:18:in 'ActionDispatch::ActionableExceptions#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/debug_exceptions.rb:31:in 'ActionDispatch::DebugExceptions#call'
+web-console (4.3.0) lib/web_console/middleware.rb:132:in 'WebConsole::Middleware#call_app'
+web-console (4.3.0) lib/web_console/middleware.rb:28:in 'block in WebConsole::Middleware#call'
+web-console (4.3.0) lib/web_console/middleware.rb:17:in 'Kernel#catch'
+web-console (4.3.0) lib/web_console/middleware.rb:17:in 'WebConsole::Middleware#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/show_exceptions.rb:32:in 'ActionDispatch::ShowExceptions#call'
+railties (8.1.4.1) lib/rails/rack/logger.rb:41:in 'Rails::Rack::Logger#call_app'
+railties (8.1.4.1) lib/rails/rack/logger.rb:29:in 'Rails::Rack::Logger#call'
+propshaft (1.3.2) lib/propshaft/quiet_assets.rb:11:in 'Propshaft::QuietAssets#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/remote_ip.rb:99:in 'ActionDispatch::RemoteIp#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/request_id.rb:34:in 'ActionDispatch::RequestId#call'
+rack (3.2.9) lib/rack/method_override.rb:28:in 'Rack::MethodOverride#call'
+rack (3.2.9) lib/rack/runtime.rb:24:in 'Rack::Runtime#call'
+activesupport (8.1.4.1) lib/active_support/cache/strategy/local_cache_middleware.rb:30:in 'ActiveSupport::Cache::Strategy::LocalCache::Middleware#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:61:in 'block in ActionDispatch::ServerTiming#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:26:in 'ActionDispatch::ServerTiming::Subscriber#collect_events'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:60:in 'ActionDispatch::ServerTiming#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+propshaft (1.3.2) lib/propshaft/server.rb:37:in 'Propshaft::Server#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/static.rb:27:in 'ActionDispatch::Static#call'
+rack (3.2.9) lib/rack/sendfile.rb:131:in 'Rack::Sendfile#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/host_authorization.rb:144:in 'ActionDispatch::HostAuthorization#call'
+railties (8.1.4.1) lib/rails/engine.rb:534:in 'Rails::Engine#call'
+puma (8.1.4) lib/puma/configuration.rb:313:in 'Puma::Configuration::ConfigMiddleware#call'
+puma (8.1.4) lib/puma/response.rb:82:in 'block in Puma::Response#handle_request'
+puma (8.1.4) lib/puma/thread_pool.rb:445:in 'Puma::ThreadPool#with_force_shutdown'
+puma (8.1.4) lib/puma/response.rb:81:in 'Puma::Response#handle_request'
+puma (8.1.4) lib/puma/server.rb:560:in 'Puma::Server#process_client'
+puma (8.1.4) lib/puma/server.rb:268:in 'block in Puma::Server#run'
+puma (8.1.4) lib/puma/thread_pool.rb:246:in 'block in Puma::ThreadPool#spawn_thread'
+Started GET "/favicon.ico" for ::1 at 2026-12-10 14:22:29 -0500
+  
+ActionController::RoutingError (No route matches [GET] "/favicon.ico"):
+  
+Started GET "/" for ::1 at 2026-12-10 14:23:52 -0500
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='PrivatePosts'*/[0m
+Processing by PostsController#index as HTML
+Completed 404 Not Found in 72ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+  
+AbstractController::ActionNotFound (The update action could not be found for the :set_post
+callback on PostsController, but it is listed in the controller's
+:only option.
+
+Raising for missing callback actions is a new default in Rails 7.1, if you'd
+like to turn this off you can delete the option from the environment configurations
+or set `config.action_controller.raise_on_missing_callback_actions` to `false`.
+):
+  
+actionpack (8.1.4.1) lib/abstract_controller/callbacks.rb:64:in 'AbstractController::Callbacks::ActionFilter#match?'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:385:in 'block in ActiveSupport::Callbacks::CallTemplate::ObjectCall#make_lambda'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:178:in 'block in ActiveSupport::Callbacks::Filters::Before#call'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:178:in 'Array#all?'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:178:in 'ActiveSupport::Callbacks::Filters::Before#call'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:560:in 'block in ActiveSupport::Callbacks::CallbackSequence#invoke_before'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:560:in 'Array#each'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:560:in 'ActiveSupport::Callbacks::CallbackSequence#invoke_before'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:119:in 'block in ActiveSupport::Callbacks#run_callbacks'
+turbo-rails (2.0.23) lib/turbo-rails.rb:24:in 'Turbo.with_request_id'
+turbo-rails (2.0.23) app/controllers/concerns/turbo/request_id_tracking.rb:10:in 'Turbo::RequestIdTracking#turbo_tracking_request_id'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:130:in 'block in ActiveSupport::Callbacks#run_callbacks'
+actiontext (8.1.4.1) lib/action_text/rendering.rb:24:in 'ActionText::Rendering::ClassMethods#with_renderer'
+actiontext (8.1.4.1) lib/action_text/engine.rb:72:in 'block (4 levels) in <class:Engine>'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:130:in 'BasicObject#instance_exec'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:130:in 'block in ActiveSupport::Callbacks#run_callbacks'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:141:in 'ActiveSupport::Callbacks#run_callbacks'
+actionpack (8.1.4.1) lib/abstract_controller/callbacks.rb:266:in 'AbstractController::Callbacks#process_action'
+actionpack (8.1.4.1) lib/action_controller/metal/rescue.rb:36:in 'ActionController::Rescue#process_action'
+actionpack (8.1.4.1) lib/action_controller/metal/instrumentation.rb:76:in 'block in ActionController::Instrumentation#process_action'
+activesupport (8.1.4.1) lib/active_support/notifications.rb:210:in 'block in ActiveSupport::Notifications.instrument'
+activesupport (8.1.4.1) lib/active_support/notifications/instrumenter.rb:58:in 'ActiveSupport::Notifications::Instrumenter#instrument'
+activesupport (8.1.4.1) lib/active_support/notifications.rb:210:in 'ActiveSupport::Notifications.instrument'
+actionpack (8.1.4.1) lib/action_controller/metal/instrumentation.rb:75:in 'ActionController::Instrumentation#process_action'
+actionpack (8.1.4.1) lib/action_controller/metal/params_wrapper.rb:259:in 'ActionController::ParamsWrapper#process_action'
+activerecord (8.1.4.1) lib/active_record/railties/controller_runtime.rb:39:in 'ActiveRecord::Railties::ControllerRuntime#process_action'
+actionpack (8.1.4.1) lib/abstract_controller/base.rb:154:in 'AbstractController::Base#process'
+actionview (8.1.4.1) lib/action_view/rendering.rb:40:in 'ActionView::Rendering#process'
+actionpack (8.1.4.1) lib/action_controller/metal.rb:252:in 'ActionController::Metal#dispatch'
+actionpack (8.1.4.1) lib/action_controller/metal.rb:335:in 'ActionController::Metal.dispatch'
+actionpack (8.1.4.1) lib/action_dispatch/routing/route_set.rb:65:in 'ActionDispatch::Routing::RouteSet::Dispatcher#dispatch'
+actionpack (8.1.4.1) lib/action_dispatch/routing/route_set.rb:50:in 'ActionDispatch::Routing::RouteSet::Dispatcher#serve'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:35:in 'block in ActionDispatch::Journey::Router#serve'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:86:in 'block in ActionDispatch::Journey::Router#recognize'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:66:in 'Array#each'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:66:in 'ActionDispatch::Journey::Router#recognize'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:31:in 'ActionDispatch::Journey::Router#serve'
+actionpack (8.1.4.1) lib/action_dispatch/routing/route_set.rb:906:in 'ActionDispatch::Routing::RouteSet#call'
+railties (8.1.4.1) lib/rails/engine/lazy_route_set.rb:93:in 'Rails::Engine::LazyRouteSet#call'
+rack (3.2.9) lib/rack/tempfile_reaper.rb:20:in 'Rack::TempfileReaper#call'
+rack (3.2.9) lib/rack/etag.rb:29:in 'Rack::ETag#call'
+rack (3.2.9) lib/rack/conditional_get.rb:31:in 'Rack::ConditionalGet#call'
+rack (3.2.9) lib/rack/head.rb:15:in 'Rack::Head#call'
+actionpack (8.1.4.1) lib/action_dispatch/http/content_security_policy.rb:38:in 'ActionDispatch::ContentSecurityPolicy::Middleware#call'
+rack-session (2.1.2) lib/rack/session/abstract/id.rb:274:in 'Rack::Session::Abstract::Persisted#context'
+rack-session (2.1.2) lib/rack/session/abstract/id.rb:268:in 'Rack::Session::Abstract::Persisted#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/cookies.rb:723:in 'ActionDispatch::Cookies#call'
+activerecord (8.1.4.1) lib/active_record/migration.rb:671:in 'ActiveRecord::Migration::CheckPending#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/callbacks.rb:31:in 'block in ActionDispatch::Callbacks#call'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:101:in 'ActiveSupport::Callbacks#run_callbacks'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/callbacks.rb:30:in 'ActionDispatch::Callbacks#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/actionable_exceptions.rb:18:in 'ActionDispatch::ActionableExceptions#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/debug_exceptions.rb:31:in 'ActionDispatch::DebugExceptions#call'
+web-console (4.3.0) lib/web_console/middleware.rb:132:in 'WebConsole::Middleware#call_app'
+web-console (4.3.0) lib/web_console/middleware.rb:28:in 'block in WebConsole::Middleware#call'
+web-console (4.3.0) lib/web_console/middleware.rb:17:in 'Kernel#catch'
+web-console (4.3.0) lib/web_console/middleware.rb:17:in 'WebConsole::Middleware#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/show_exceptions.rb:32:in 'ActionDispatch::ShowExceptions#call'
+railties (8.1.4.1) lib/rails/rack/logger.rb:41:in 'Rails::Rack::Logger#call_app'
+railties (8.1.4.1) lib/rails/rack/logger.rb:29:in 'Rails::Rack::Logger#call'
+propshaft (1.3.2) lib/propshaft/quiet_assets.rb:11:in 'Propshaft::QuietAssets#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/remote_ip.rb:99:in 'ActionDispatch::RemoteIp#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/request_id.rb:34:in 'ActionDispatch::RequestId#call'
+rack (3.2.9) lib/rack/method_override.rb:28:in 'Rack::MethodOverride#call'
+rack (3.2.9) lib/rack/runtime.rb:24:in 'Rack::Runtime#call'
+activesupport (8.1.4.1) lib/active_support/cache/strategy/local_cache_middleware.rb:30:in 'ActiveSupport::Cache::Strategy::LocalCache::Middleware#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:61:in 'block in ActionDispatch::ServerTiming#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:26:in 'ActionDispatch::ServerTiming::Subscriber#collect_events'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:60:in 'ActionDispatch::ServerTiming#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+propshaft (1.3.2) lib/propshaft/server.rb:37:in 'Propshaft::Server#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/static.rb:27:in 'ActionDispatch::Static#call'
+rack (3.2.9) lib/rack/sendfile.rb:131:in 'Rack::Sendfile#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/host_authorization.rb:144:in 'ActionDispatch::HostAuthorization#call'
+railties (8.1.4.1) lib/rails/engine.rb:534:in 'Rails::Engine#call'
+puma (8.1.4) lib/puma/configuration.rb:313:in 'Puma::Configuration::ConfigMiddleware#call'
+puma (8.1.4) lib/puma/response.rb:82:in 'block in Puma::Response#handle_request'
+puma (8.1.4) lib/puma/thread_pool.rb:445:in 'Puma::ThreadPool#with_force_shutdown'
+puma (8.1.4) lib/puma/response.rb:81:in 'Puma::Response#handle_request'
+puma (8.1.4) lib/puma/server.rb:560:in 'Puma::Server#process_client'
+puma (8.1.4) lib/puma/server.rb:268:in 'block in Puma::Server#run'
+puma (8.1.4) lib/puma/thread_pool.rb:246:in 'block in Puma::ThreadPool#spawn_thread'
+Started GET "/" for ::1 at 2026-12-10 14:23:56 -0500
+Processing by PostsController#index as HTML
+Completed 404 Not Found in 7ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+  
+AbstractController::ActionNotFound (The update action could not be found for the :set_post
+callback on PostsController, but it is listed in the controller's
+:only option.
+
+Raising for missing callback actions is a new default in Rails 7.1, if you'd
+like to turn this off you can delete the option from the environment configurations
+or set `config.action_controller.raise_on_missing_callback_actions` to `false`.
+):
+  
+actionpack (8.1.4.1) lib/abstract_controller/callbacks.rb:64:in 'AbstractController::Callbacks::ActionFilter#match?'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:385:in 'block in ActiveSupport::Callbacks::CallTemplate::ObjectCall#make_lambda'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:178:in 'block in ActiveSupport::Callbacks::Filters::Before#call'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:178:in 'Array#all?'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:178:in 'ActiveSupport::Callbacks::Filters::Before#call'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:560:in 'block in ActiveSupport::Callbacks::CallbackSequence#invoke_before'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:560:in 'Array#each'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:560:in 'ActiveSupport::Callbacks::CallbackSequence#invoke_before'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:119:in 'block in ActiveSupport::Callbacks#run_callbacks'
+turbo-rails (2.0.23) lib/turbo-rails.rb:24:in 'Turbo.with_request_id'
+turbo-rails (2.0.23) app/controllers/concerns/turbo/request_id_tracking.rb:10:in 'Turbo::RequestIdTracking#turbo_tracking_request_id'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:130:in 'block in ActiveSupport::Callbacks#run_callbacks'
+actiontext (8.1.4.1) lib/action_text/rendering.rb:24:in 'ActionText::Rendering::ClassMethods#with_renderer'
+actiontext (8.1.4.1) lib/action_text/engine.rb:72:in 'block (4 levels) in <class:Engine>'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:130:in 'BasicObject#instance_exec'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:130:in 'block in ActiveSupport::Callbacks#run_callbacks'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:141:in 'ActiveSupport::Callbacks#run_callbacks'
+actionpack (8.1.4.1) lib/abstract_controller/callbacks.rb:266:in 'AbstractController::Callbacks#process_action'
+actionpack (8.1.4.1) lib/action_controller/metal/rescue.rb:36:in 'ActionController::Rescue#process_action'
+actionpack (8.1.4.1) lib/action_controller/metal/instrumentation.rb:76:in 'block in ActionController::Instrumentation#process_action'
+activesupport (8.1.4.1) lib/active_support/notifications.rb:210:in 'block in ActiveSupport::Notifications.instrument'
+activesupport (8.1.4.1) lib/active_support/notifications/instrumenter.rb:58:in 'ActiveSupport::Notifications::Instrumenter#instrument'
+activesupport (8.1.4.1) lib/active_support/notifications.rb:210:in 'ActiveSupport::Notifications.instrument'
+actionpack (8.1.4.1) lib/action_controller/metal/instrumentation.rb:75:in 'ActionController::Instrumentation#process_action'
+actionpack (8.1.4.1) lib/action_controller/metal/params_wrapper.rb:259:in 'ActionController::ParamsWrapper#process_action'
+activerecord (8.1.4.1) lib/active_record/railties/controller_runtime.rb:39:in 'ActiveRecord::Railties::ControllerRuntime#process_action'
+actionpack (8.1.4.1) lib/abstract_controller/base.rb:154:in 'AbstractController::Base#process'
+actionview (8.1.4.1) lib/action_view/rendering.rb:40:in 'ActionView::Rendering#process'
+actionpack (8.1.4.1) lib/action_controller/metal.rb:252:in 'ActionController::Metal#dispatch'
+actionpack (8.1.4.1) lib/action_controller/metal.rb:335:in 'ActionController::Metal.dispatch'
+actionpack (8.1.4.1) lib/action_dispatch/routing/route_set.rb:65:in 'ActionDispatch::Routing::RouteSet::Dispatcher#dispatch'
+actionpack (8.1.4.1) lib/action_dispatch/routing/route_set.rb:50:in 'ActionDispatch::Routing::RouteSet::Dispatcher#serve'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:35:in 'block in ActionDispatch::Journey::Router#serve'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:86:in 'block in ActionDispatch::Journey::Router#recognize'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:66:in 'Array#each'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:66:in 'ActionDispatch::Journey::Router#recognize'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:31:in 'ActionDispatch::Journey::Router#serve'
+actionpack (8.1.4.1) lib/action_dispatch/routing/route_set.rb:906:in 'ActionDispatch::Routing::RouteSet#call'
+railties (8.1.4.1) lib/rails/engine/lazy_route_set.rb:93:in 'Rails::Engine::LazyRouteSet#call'
+rack (3.2.9) lib/rack/tempfile_reaper.rb:20:in 'Rack::TempfileReaper#call'
+rack (3.2.9) lib/rack/etag.rb:29:in 'Rack::ETag#call'
+rack (3.2.9) lib/rack/conditional_get.rb:31:in 'Rack::ConditionalGet#call'
+rack (3.2.9) lib/rack/head.rb:15:in 'Rack::Head#call'
+actionpack (8.1.4.1) lib/action_dispatch/http/content_security_policy.rb:38:in 'ActionDispatch::ContentSecurityPolicy::Middleware#call'
+rack-session (2.1.2) lib/rack/session/abstract/id.rb:274:in 'Rack::Session::Abstract::Persisted#context'
+rack-session (2.1.2) lib/rack/session/abstract/id.rb:268:in 'Rack::Session::Abstract::Persisted#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/cookies.rb:723:in 'ActionDispatch::Cookies#call'
+activerecord (8.1.4.1) lib/active_record/migration.rb:671:in 'ActiveRecord::Migration::CheckPending#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/callbacks.rb:31:in 'block in ActionDispatch::Callbacks#call'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:101:in 'ActiveSupport::Callbacks#run_callbacks'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/callbacks.rb:30:in 'ActionDispatch::Callbacks#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/actionable_exceptions.rb:18:in 'ActionDispatch::ActionableExceptions#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/debug_exceptions.rb:31:in 'ActionDispatch::DebugExceptions#call'
+web-console (4.3.0) lib/web_console/middleware.rb:132:in 'WebConsole::Middleware#call_app'
+web-console (4.3.0) lib/web_console/middleware.rb:28:in 'block in WebConsole::Middleware#call'
+web-console (4.3.0) lib/web_console/middleware.rb:17:in 'Kernel#catch'
+web-console (4.3.0) lib/web_console/middleware.rb:17:in 'WebConsole::Middleware#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/show_exceptions.rb:32:in 'ActionDispatch::ShowExceptions#call'
+railties (8.1.4.1) lib/rails/rack/logger.rb:41:in 'Rails::Rack::Logger#call_app'
+railties (8.1.4.1) lib/rails/rack/logger.rb:29:in 'Rails::Rack::Logger#call'
+propshaft (1.3.2) lib/propshaft/quiet_assets.rb:11:in 'Propshaft::QuietAssets#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/remote_ip.rb:99:in 'ActionDispatch::RemoteIp#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/request_id.rb:34:in 'ActionDispatch::RequestId#call'
+rack (3.2.9) lib/rack/method_override.rb:28:in 'Rack::MethodOverride#call'
+rack (3.2.9) lib/rack/runtime.rb:24:in 'Rack::Runtime#call'
+activesupport (8.1.4.1) lib/active_support/cache/strategy/local_cache_middleware.rb:30:in 'ActiveSupport::Cache::Strategy::LocalCache::Middleware#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:61:in 'block in ActionDispatch::ServerTiming#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:26:in 'ActionDispatch::ServerTiming::Subscriber#collect_events'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:60:in 'ActionDispatch::ServerTiming#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+propshaft (1.3.2) lib/propshaft/server.rb:37:in 'Propshaft::Server#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/static.rb:27:in 'ActionDispatch::Static#call'
+rack (3.2.9) lib/rack/sendfile.rb:131:in 'Rack::Sendfile#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/host_authorization.rb:144:in 'ActionDispatch::HostAuthorization#call'
+railties (8.1.4.1) lib/rails/engine.rb:534:in 'Rails::Engine#call'
+puma (8.1.4) lib/puma/configuration.rb:313:in 'Puma::Configuration::ConfigMiddleware#call'
+puma (8.1.4) lib/puma/response.rb:82:in 'block in Puma::Response#handle_request'
+puma (8.1.4) lib/puma/thread_pool.rb:445:in 'Puma::ThreadPool#with_force_shutdown'
+puma (8.1.4) lib/puma/response.rb:81:in 'Puma::Response#handle_request'
+puma (8.1.4) lib/puma/server.rb:560:in 'Puma::Server#process_client'
+puma (8.1.4) lib/puma/server.rb:268:in 'block in Puma::Server#run'
+puma (8.1.4) lib/puma/thread_pool.rb:246:in 'block in Puma::ThreadPool#spawn_thread'
+Started GET "/" for ::1 at 2026-12-10 14:36:45 -0500
+Processing by PostsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering posts/index.html.erb within layouts/application
+  [1m[36mPost Load (2.3ms)[0m  [1m[34mSELECT "posts".* FROM "posts" /*action='index',application='PrivatePosts',controller='posts'*/[0m
+  ↳ app/views/posts/index.html.erb:9
+  Rendered posts/index.html.erb within layouts/application (Duration: 15.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 39.6ms | GC: 15.6ms)
+Completed 200 OK in 87ms (Views: 42.8ms | ActiveRecord: 3.7ms (1 query, 0 cached) | GC: 15.6ms)
+
+
+Started GET "/" for ::1 at 2026-12-10 17:50:00 -0500
+Processing by PostsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering posts/index.html.erb within layouts/application
+  [1m[36mPost Load (6.1ms)[0m  [1m[34mSELECT "posts".* FROM "posts" /*action='index',application='PrivatePosts',controller='posts'*/[0m
+  ↳ app/views/posts/index.html.erb:9
+  Rendered posts/index.html.erb within layouts/application (Duration: 19.8ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 27.2ms | GC: 0.0ms)
+Completed 500 Internal Server Error in 82ms (ActiveRecord: 6.1ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+  
+ActionView::Template::Error (undefined method 'logged_in?' for an instance of #<Class:0x0000016546511420>)
+Caused by: NoMethodError (undefined method 'logged_in?' for an instance of #<Class:0x0000016546511420>)
+
+Information for: ActionView::Template::Error (undefined method 'logged_in?' for an instance of #<Class:0x0000016546511420>):
+     9:     <%= csrf_meta_tags %>
+    10:     <%= csp_meta_tag %>
+    11:     <% if logged_in? %>
+    12:   <!-- Links for logged-in users -->
+    13: <% else %>
+    14:   <!-- Links for logged-out users -->
+    15: <% end %>
+  
+app/views/layouts/application.html.erb:12
+
+Information for cause: NoMethodError (undefined method 'logged_in?' for an instance of #<Class:0x0000016546511420>):
+  
+app/views/layouts/application.html.erb:12
+Started GET "/" for ::1 at 2026-12-11 16:27:53 -0500
+  
+SyntaxError (C:/Users/HP/Desktop/Private_Posts/Private_Posts/Private_Posts/config/routes.rb:11: syntax errors found
+  [2m 9 | [m  post   "/login",  to: "sessions#create" 
+  [2m10 | [m  delete "/logout", to: "sessions#destroy" 
+[1;31m> [m[2m11 | [m... as: :signup
+  [2m   | [m    [1;31m^~[m unexpected local variable or method, expecting end-of-input
+  [2m   | [m      [1;31m^[m unexpected ':', ignoring it
+  [2m   | [m      [1;31m^[m unexpected ':', expecting end-of-input
+  [2m12 | [m  post "/signup", to: "users#create"
+  [2m13 | [m  resources :users, only: %i[new create show]
+):
+  
+config/routes.rb:11: syntax errors found
+Started GET "/" for ::1 at 2026-12-11 20:14:37 -0500
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='PrivatePosts'*/[0m
+Processing by PostsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering posts/index.html.erb within layouts/application
+  [1m[36mPost Load (2.1ms)[0m  [1m[34mSELECT "posts".* FROM "posts" /*action='index',application='PrivatePosts',controller='posts'*/[0m
+  ↳ app/views/posts/index.html.erb:9
+  Rendered posts/index.html.erb within layouts/application (Duration: 19.2ms | GC: 15.6ms)
+  Rendered layout layouts/application.html.erb (Duration: 27.1ms | GC: 15.6ms)
+Completed 500 Internal Server Error in 152ms (ActiveRecord: 3.6ms (1 query, 0 cached) | GC: 62.5ms)
+
+
+  
+ActionView::Template::Error (undefined method 'logged_in?' for an instance of #<Class:0x000001d2ebb758d0>)
+Caused by: NoMethodError (undefined method 'logged_in?' for an instance of #<Class:0x000001d2ebb758d0>)
+
+Information for: ActionView::Template::Error (undefined method 'logged_in?' for an instance of #<Class:0x000001d2ebb758d0>):
+     9:     <%= csrf_meta_tags %>
+    10:     <%= csp_meta_tag %>
+    11:     <% if logged_in? %>
+    12:     <%= link_to "user profile", user_path(current_user) %>
+    13:     <% else %>
+    14:     <%= link_to "login", login_path %>
+    15:     <% end %>
+  
+app/views/layouts/application.html.erb:12
+
+Information for cause: NoMethodError (undefined method 'logged_in?' for an instance of #<Class:0x000001d2ebb758d0>):
+  
+app/views/layouts/application.html.erb:12
+Started GET "/favicon.ico" for ::1 at 2026-12-11 20:14:37 -0500
+  
+ActionController::RoutingError (No route matches [GET] "/favicon.ico"):
+  
+Started GET "/" for ::1 at 2026-12-11 20:19:51 -0500
+  
+NoMethodError (undefined method 'logged_in' for class ApplicationController):
+  
+app/controllers/application_controller.rb:4:in '<class:ApplicationController>'
+app/controllers/application_controller.rb:1:in '<main>'
+app/controllers/posts_controller.rb:1:in '<main>'
+Started GET "/" for ::1 at 2026-12-11 20:20:04 -0500
+Processing by PostsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering posts/index.html.erb within layouts/application
+  [1m[36mPost Load (1.3ms)[0m  [1m[34mSELECT "posts".* FROM "posts" /*action='index',application='PrivatePosts',controller='posts'*/[0m
+  ↳ app/views/posts/index.html.erb:9
+  Rendered posts/index.html.erb within layouts/application (Duration: 4.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 6.3ms | GC: 0.0ms)
+Completed 500 Internal Server Error in 22ms (ActiveRecord: 1.3ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+  
+ActionView::Template::Error (undefined method 'logged_in?' for an instance of #<Class:0x000001d2ecd6a478>)
+Caused by: NoMethodError (undefined method 'logged_in?' for an instance of #<Class:0x000001d2ecd6a478>)
+
+Information for: ActionView::Template::Error (undefined method 'logged_in?' for an instance of #<Class:0x000001d2ecd6a478>):
+     9:     <%= csrf_meta_tags %>
+    10:     <%= csp_meta_tag %>
+    11:     <% if logged_in? %>
+    12:     <%= link_to "user profile", user_path(current_user) %>
+    13:     <% else %>
+    14:     <%= link_to "login", login_path %>
+    15:     <% end %>
+  
+app/views/layouts/application.html.erb:12
+
+Information for cause: NoMethodError (undefined method 'logged_in?' for an instance of #<Class:0x000001d2ecd6a478>):
+  
+app/views/layouts/application.html.erb:12
+Started GET "/" for ::1 at 2026-12-11 20:20:18 -0500
+  
+NoMethodError (undefined method 'logged_in' for class ApplicationController):
+  
+app/controllers/application_controller.rb:4:in '<class:ApplicationController>'
+app/controllers/application_controller.rb:1:in '<main>'
+app/controllers/posts_controller.rb:1:in '<main>'
+Started GET "/" for ::1 at 2026-12-11 20:22:49 -0500
+Processing by PostsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering posts/index.html.erb within layouts/application
+  [1m[36mPost Load (2.3ms)[0m  [1m[34mSELECT "posts".* FROM "posts" /*action='index',application='PrivatePosts',controller='posts'*/[0m
+  ↳ app/views/posts/index.html.erb:9
+  Rendered posts/index.html.erb within layouts/application (Duration: 7.5ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 88.8ms | GC: 0.0ms)
+Completed 500 Internal Server Error in 118ms (ActiveRecord: 2.3ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+  
+LoadError (cannot load such file -- bcrypt):
+  
+app/models/user.rb:3:in '<class:User>'
+app/models/user.rb:1:in '<main>'
+app/controllers/application_controller.rb:8:in 'ApplicationController#current_user'
+app/controllers/application_controller.rb:12:in 'ApplicationController#logged_in?'
+app/controllers/application_controller.rb:5:in 'ApplicationController::HelperMethods#logged_in?'
+app/views/layouts/application.html.erb:12
+Started GET "/" for ::1 at 2026-12-11 20:30:50 -0500
+  [1m[36mActiveRecord::SchemaMigration Load (0.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='PrivatePosts'*/[0m
+Processing by PostsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering posts/index.html.erb within layouts/application
+  [1m[36mPost Load (3.2ms)[0m  [1m[34mSELECT "posts".* FROM "posts" /*action='index',application='PrivatePosts',controller='posts'*/[0m
+  ↳ app/views/posts/index.html.erb:9
+  Rendered posts/index.html.erb within layouts/application (Duration: 24.8ms | GC: 0.0ms)
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" IS NULL LIMIT 1 /*action='index',application='PrivatePosts',controller='posts'*/[0m
+  ↳ app/controllers/application_controller.rb:8:in 'ApplicationController#current_user'
+  Rendered layout layouts/application.html.erb (Duration: 103.4ms | GC: 0.0ms)
+Completed 200 OK in 297ms (Views: 113.7ms | ActiveRecord: 14.1ms (2 queries, 0 cached) | GC: 15.6ms)
+
+
+Started GET "/login" for ::1 at 2026-12-11 20:30:53 -0500
+  
+Zeitwerk::NameError (expected file C:/Users/HP/Desktop/Private_Posts/Private_Posts/Private_Posts/app/controllers/sessions_controller.rb to define constant SessionsController, but didn't):
+  
+zeitwerk (2.8.3) lib/zeitwerk/loader/callbacks.rb:31:in 'Zeitwerk::Loader::Callbacks#on_file_autoloaded'
+zeitwerk (2.8.3) lib/zeitwerk/core_ext/kernel.rb:27:in 'Kernel#require'
+activesupport (8.1.4.1) lib/active_support/inflector/methods.rb:290:in 'Module#const_get'
+activesupport (8.1.4.1) lib/active_support/inflector/methods.rb:290:in 'ActiveSupport::Inflector#constantize'
+activesupport (8.1.4.1) lib/active_support/core_ext/string/inflections.rb:74:in 'String#constantize'
+actionpack (8.1.4.1) lib/action_dispatch/http/request.rb:98:in 'ActionDispatch::Request#controller_class_for'
+actionpack (8.1.4.1) lib/action_dispatch/request/utils.rb:108:in 'ActionDispatch::Request::Utils::CustomParamEncoder.action_encoding_template'
+actionpack (8.1.4.1) lib/action_dispatch/request/utils.rb:102:in 'ActionDispatch::Request::Utils::CustomParamEncoder.encode'
+actionpack (8.1.4.1) lib/action_dispatch/request/utils.rb:47:in 'ActionDispatch::Request::Utils.set_binary_encoding'
+actionpack (8.1.4.1) lib/action_dispatch/http/parameters.rb:70:in 'ActionDispatch::Http::Parameters#path_parameters='
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:32:in 'block in ActionDispatch::Journey::Router#serve'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:86:in 'block in ActionDispatch::Journey::Router#recognize'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:66:in 'Array#each'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:66:in 'ActionDispatch::Journey::Router#recognize'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:31:in 'ActionDispatch::Journey::Router#serve'
+actionpack (8.1.4.1) lib/action_dispatch/routing/route_set.rb:906:in 'ActionDispatch::Routing::RouteSet#call'
+railties (8.1.4.1) lib/rails/engine/lazy_route_set.rb:93:in 'Rails::Engine::LazyRouteSet#call'
+rack (3.2.9) lib/rack/tempfile_reaper.rb:20:in 'Rack::TempfileReaper#call'
+rack (3.2.9) lib/rack/etag.rb:29:in 'Rack::ETag#call'
+rack (3.2.9) lib/rack/conditional_get.rb:31:in 'Rack::ConditionalGet#call'
+rack (3.2.9) lib/rack/head.rb:15:in 'Rack::Head#call'
+actionpack (8.1.4.1) lib/action_dispatch/http/content_security_policy.rb:38:in 'ActionDispatch::ContentSecurityPolicy::Middleware#call'
+rack-session (2.1.2) lib/rack/session/abstract/id.rb:274:in 'Rack::Session::Abstract::Persisted#context'
+rack-session (2.1.2) lib/rack/session/abstract/id.rb:268:in 'Rack::Session::Abstract::Persisted#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/cookies.rb:723:in 'ActionDispatch::Cookies#call'
+activerecord (8.1.4.1) lib/active_record/migration.rb:671:in 'ActiveRecord::Migration::CheckPending#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/callbacks.rb:31:in 'block in ActionDispatch::Callbacks#call'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:101:in 'ActiveSupport::Callbacks#run_callbacks'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/callbacks.rb:30:in 'ActionDispatch::Callbacks#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/actionable_exceptions.rb:18:in 'ActionDispatch::ActionableExceptions#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/debug_exceptions.rb:31:in 'ActionDispatch::DebugExceptions#call'
+web-console (4.3.0) lib/web_console/middleware.rb:132:in 'WebConsole::Middleware#call_app'
+web-console (4.3.0) lib/web_console/middleware.rb:28:in 'block in WebConsole::Middleware#call'
+web-console (4.3.0) lib/web_console/middleware.rb:17:in 'Kernel#catch'
+web-console (4.3.0) lib/web_console/middleware.rb:17:in 'WebConsole::Middleware#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/show_exceptions.rb:32:in 'ActionDispatch::ShowExceptions#call'
+railties (8.1.4.1) lib/rails/rack/logger.rb:41:in 'Rails::Rack::Logger#call_app'
+railties (8.1.4.1) lib/rails/rack/logger.rb:29:in 'Rails::Rack::Logger#call'
+propshaft (1.3.2) lib/propshaft/quiet_assets.rb:11:in 'Propshaft::QuietAssets#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/remote_ip.rb:99:in 'ActionDispatch::RemoteIp#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/request_id.rb:34:in 'ActionDispatch::RequestId#call'
+rack (3.2.9) lib/rack/method_override.rb:28:in 'Rack::MethodOverride#call'
+rack (3.2.9) lib/rack/runtime.rb:24:in 'Rack::Runtime#call'
+activesupport (8.1.4.1) lib/active_support/cache/strategy/local_cache_middleware.rb:30:in 'ActiveSupport::Cache::Strategy::LocalCache::Middleware#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:61:in 'block in ActionDispatch::ServerTiming#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:26:in 'ActionDispatch::ServerTiming::Subscriber#collect_events'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:60:in 'ActionDispatch::ServerTiming#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+propshaft (1.3.2) lib/propshaft/server.rb:37:in 'Propshaft::Server#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/static.rb:27:in 'ActionDispatch::Static#call'
+rack (3.2.9) lib/rack/sendfile.rb:131:in 'Rack::Sendfile#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/host_authorization.rb:144:in 'ActionDispatch::HostAuthorization#call'
+railties (8.1.4.1) lib/rails/engine.rb:534:in 'Rails::Engine#call'
+puma (8.1.4) lib/puma/configuration.rb:313:in 'Puma::Configuration::ConfigMiddleware#call'
+puma (8.1.4) lib/puma/response.rb:82:in 'block in Puma::Response#handle_request'
+puma (8.1.4) lib/puma/thread_pool.rb:445:in 'Puma::ThreadPool#with_force_shutdown'
+puma (8.1.4) lib/puma/response.rb:81:in 'Puma::Response#handle_request'
+puma (8.1.4) lib/puma/server.rb:560:in 'Puma::Server#process_client'
+puma (8.1.4) lib/puma/server.rb:268:in 'block in Puma::Server#run'
+puma (8.1.4) lib/puma/thread_pool.rb:246:in 'block in Puma::ThreadPool#spawn_thread'
+Started GET "/posts/new" for ::1 at 2026-12-11 23:26:52 -0500
+Processing by PostsController#new as HTML
+Completed 500 Internal Server Error in 15ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+  
+NoMethodError (undefined method 'require_login' for an instance of PostsController):
+  
+railties (8.1.4.1) lib/rails/engine/lazy_route_set.rb:59:in 'Rails::Engine::LazyRouteSet::MountedHelpers#method_missing'
+railties (8.1.4.1) lib/rails/engine/lazy_route_set.rb:148:in 'method_missing'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:362:in 'block in ActiveSupport::Callbacks::CallTemplate::MethodCall#make_lambda'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:179:in 'block in ActiveSupport::Callbacks::Filters::Before#call'
+actionpack (8.1.4.1) lib/abstract_controller/callbacks.rb:36:in 'block (2 levels) in <module:Callbacks>'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:180:in 'ActiveSupport::Callbacks::Filters::Before#call'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:560:in 'block in ActiveSupport::Callbacks::CallbackSequence#invoke_before'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:560:in 'Array#each'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:560:in 'ActiveSupport::Callbacks::CallbackSequence#invoke_before'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:119:in 'block in ActiveSupport::Callbacks#run_callbacks'
+turbo-rails (2.0.23) lib/turbo-rails.rb:24:in 'Turbo.with_request_id'
+turbo-rails (2.0.23) app/controllers/concerns/turbo/request_id_tracking.rb:10:in 'Turbo::RequestIdTracking#turbo_tracking_request_id'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:130:in 'block in ActiveSupport::Callbacks#run_callbacks'
+actiontext (8.1.4.1) lib/action_text/rendering.rb:24:in 'ActionText::Rendering::ClassMethods#with_renderer'
+actiontext (8.1.4.1) lib/action_text/engine.rb:72:in 'block (4 levels) in <class:Engine>'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:130:in 'BasicObject#instance_exec'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:130:in 'block in ActiveSupport::Callbacks#run_callbacks'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:141:in 'ActiveSupport::Callbacks#run_callbacks'
+actionpack (8.1.4.1) lib/abstract_controller/callbacks.rb:266:in 'AbstractController::Callbacks#process_action'
+actionpack (8.1.4.1) lib/action_controller/metal/rescue.rb:36:in 'ActionController::Rescue#process_action'
+actionpack (8.1.4.1) lib/action_controller/metal/instrumentation.rb:76:in 'block in ActionController::Instrumentation#process_action'
+activesupport (8.1.4.1) lib/active_support/notifications.rb:210:in 'block in ActiveSupport::Notifications.instrument'
+activesupport (8.1.4.1) lib/active_support/notifications/instrumenter.rb:58:in 'ActiveSupport::Notifications::Instrumenter#instrument'
+activesupport (8.1.4.1) lib/active_support/notifications.rb:210:in 'ActiveSupport::Notifications.instrument'
+actionpack (8.1.4.1) lib/action_controller/metal/instrumentation.rb:75:in 'ActionController::Instrumentation#process_action'
+actionpack (8.1.4.1) lib/action_controller/metal/params_wrapper.rb:259:in 'ActionController::ParamsWrapper#process_action'
+activerecord (8.1.4.1) lib/active_record/railties/controller_runtime.rb:39:in 'ActiveRecord::Railties::ControllerRuntime#process_action'
+actionpack (8.1.4.1) lib/abstract_controller/base.rb:154:in 'AbstractController::Base#process'
+actionview (8.1.4.1) lib/action_view/rendering.rb:40:in 'ActionView::Rendering#process'
+actionpack (8.1.4.1) lib/action_controller/metal.rb:252:in 'ActionController::Metal#dispatch'
+actionpack (8.1.4.1) lib/action_controller/metal.rb:335:in 'ActionController::Metal.dispatch'
+actionpack (8.1.4.1) lib/action_dispatch/routing/route_set.rb:65:in 'ActionDispatch::Routing::RouteSet::Dispatcher#dispatch'
+actionpack (8.1.4.1) lib/action_dispatch/routing/route_set.rb:50:in 'ActionDispatch::Routing::RouteSet::Dispatcher#serve'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:35:in 'block in ActionDispatch::Journey::Router#serve'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:86:in 'block in ActionDispatch::Journey::Router#recognize'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:66:in 'Array#each'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:66:in 'ActionDispatch::Journey::Router#recognize'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:31:in 'ActionDispatch::Journey::Router#serve'
+actionpack (8.1.4.1) lib/action_dispatch/routing/route_set.rb:906:in 'ActionDispatch::Routing::RouteSet#call'
+railties (8.1.4.1) lib/rails/engine/lazy_route_set.rb:93:in 'Rails::Engine::LazyRouteSet#call'
+rack (3.2.9) lib/rack/tempfile_reaper.rb:20:in 'Rack::TempfileReaper#call'
+rack (3.2.9) lib/rack/etag.rb:29:in 'Rack::ETag#call'
+rack (3.2.9) lib/rack/conditional_get.rb:31:in 'Rack::ConditionalGet#call'
+rack (3.2.9) lib/rack/head.rb:15:in 'Rack::Head#call'
+actionpack (8.1.4.1) lib/action_dispatch/http/content_security_policy.rb:38:in 'ActionDispatch::ContentSecurityPolicy::Middleware#call'
+rack-session (2.1.2) lib/rack/session/abstract/id.rb:274:in 'Rack::Session::Abstract::Persisted#context'
+rack-session (2.1.2) lib/rack/session/abstract/id.rb:268:in 'Rack::Session::Abstract::Persisted#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/cookies.rb:723:in 'ActionDispatch::Cookies#call'
+activerecord (8.1.4.1) lib/active_record/migration.rb:671:in 'ActiveRecord::Migration::CheckPending#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/callbacks.rb:31:in 'block in ActionDispatch::Callbacks#call'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:101:in 'ActiveSupport::Callbacks#run_callbacks'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/callbacks.rb:30:in 'ActionDispatch::Callbacks#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/actionable_exceptions.rb:18:in 'ActionDispatch::ActionableExceptions#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/debug_exceptions.rb:31:in 'ActionDispatch::DebugExceptions#call'
+web-console (4.3.0) lib/web_console/middleware.rb:132:in 'WebConsole::Middleware#call_app'
+web-console (4.3.0) lib/web_console/middleware.rb:28:in 'block in WebConsole::Middleware#call'
+web-console (4.3.0) lib/web_console/middleware.rb:17:in 'Kernel#catch'
+web-console (4.3.0) lib/web_console/middleware.rb:17:in 'WebConsole::Middleware#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/show_exceptions.rb:32:in 'ActionDispatch::ShowExceptions#call'
+railties (8.1.4.1) lib/rails/rack/logger.rb:41:in 'Rails::Rack::Logger#call_app'
+railties (8.1.4.1) lib/rails/rack/logger.rb:29:in 'Rails::Rack::Logger#call'
+propshaft (1.3.2) lib/propshaft/quiet_assets.rb:11:in 'Propshaft::QuietAssets#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/remote_ip.rb:99:in 'ActionDispatch::RemoteIp#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/request_id.rb:34:in 'ActionDispatch::RequestId#call'
+rack (3.2.9) lib/rack/method_override.rb:28:in 'Rack::MethodOverride#call'
+rack (3.2.9) lib/rack/runtime.rb:24:in 'Rack::Runtime#call'
+activesupport (8.1.4.1) lib/active_support/cache/strategy/local_cache_middleware.rb:30:in 'ActiveSupport::Cache::Strategy::LocalCache::Middleware#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:61:in 'block in ActionDispatch::ServerTiming#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:26:in 'ActionDispatch::ServerTiming::Subscriber#collect_events'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:60:in 'ActionDispatch::ServerTiming#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+propshaft (1.3.2) lib/propshaft/server.rb:37:in 'Propshaft::Server#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/static.rb:27:in 'ActionDispatch::Static#call'
+rack (3.2.9) lib/rack/sendfile.rb:131:in 'Rack::Sendfile#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/host_authorization.rb:144:in 'ActionDispatch::HostAuthorization#call'
+railties (8.1.4.1) lib/rails/engine.rb:534:in 'Rails::Engine#call'
+puma (8.1.4) lib/puma/configuration.rb:313:in 'Puma::Configuration::ConfigMiddleware#call'
+puma (8.1.4) lib/puma/response.rb:82:in 'block in Puma::Response#handle_request'
+puma (8.1.4) lib/puma/thread_pool.rb:445:in 'Puma::ThreadPool#with_force_shutdown'
+puma (8.1.4) lib/puma/response.rb:81:in 'Puma::Response#handle_request'
+puma (8.1.4) lib/puma/server.rb:560:in 'Puma::Server#process_client'
+puma (8.1.4) lib/puma/server.rb:268:in 'block in Puma::Server#run'
+puma (8.1.4) lib/puma/thread_pool.rb:246:in 'block in Puma::ThreadPool#spawn_thread'
+Started GET "/login" for ::1 at 2026-12-11 23:26:53 -0500
+  
+ActionDispatch::MissingController (uninitialized constant SessionsController)
+Caused by: NameError (uninitialized constant SessionsController)
+
+Information for: ActionDispatch::MissingController (uninitialized constant SessionsController):
+  
+actionpack (8.1.4.1) lib/action_dispatch/http/request.rb:101:in 'ActionDispatch::Request#controller_class_for'
+actionpack (8.1.4.1) lib/action_dispatch/http/request.rb:90:in 'ActionDispatch::Request#controller_class'
+actionpack (8.1.4.1) lib/action_dispatch/routing/route_set.rb:61:in 'ActionDispatch::Routing::RouteSet::Dispatcher#controller'
+actionpack (8.1.4.1) lib/action_dispatch/routing/route_set.rb:48:in 'ActionDispatch::Routing::RouteSet::Dispatcher#serve'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:35:in 'block in ActionDispatch::Journey::Router#serve'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:86:in 'block in ActionDispatch::Journey::Router#recognize'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:66:in 'Array#each'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:66:in 'ActionDispatch::Journey::Router#recognize'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:31:in 'ActionDispatch::Journey::Router#serve'
+actionpack (8.1.4.1) lib/action_dispatch/routing/route_set.rb:906:in 'ActionDispatch::Routing::RouteSet#call'
+railties (8.1.4.1) lib/rails/engine/lazy_route_set.rb:93:in 'Rails::Engine::LazyRouteSet#call'
+rack (3.2.9) lib/rack/tempfile_reaper.rb:20:in 'Rack::TempfileReaper#call'
+rack (3.2.9) lib/rack/etag.rb:29:in 'Rack::ETag#call'
+rack (3.2.9) lib/rack/conditional_get.rb:31:in 'Rack::ConditionalGet#call'
+rack (3.2.9) lib/rack/head.rb:15:in 'Rack::Head#call'
+actionpack (8.1.4.1) lib/action_dispatch/http/content_security_policy.rb:38:in 'ActionDispatch::ContentSecurityPolicy::Middleware#call'
+rack-session (2.1.2) lib/rack/session/abstract/id.rb:274:in 'Rack::Session::Abstract::Persisted#context'
+rack-session (2.1.2) lib/rack/session/abstract/id.rb:268:in 'Rack::Session::Abstract::Persisted#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/cookies.rb:723:in 'ActionDispatch::Cookies#call'
+activerecord (8.1.4.1) lib/active_record/migration.rb:671:in 'ActiveRecord::Migration::CheckPending#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/callbacks.rb:31:in 'block in ActionDispatch::Callbacks#call'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:101:in 'ActiveSupport::Callbacks#run_callbacks'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/callbacks.rb:30:in 'ActionDispatch::Callbacks#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/actionable_exceptions.rb:18:in 'ActionDispatch::ActionableExceptions#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/debug_exceptions.rb:31:in 'ActionDispatch::DebugExceptions#call'
+web-console (4.3.0) lib/web_console/middleware.rb:132:in 'WebConsole::Middleware#call_app'
+web-console (4.3.0) lib/web_console/middleware.rb:28:in 'block in WebConsole::Middleware#call'
+web-console (4.3.0) lib/web_console/middleware.rb:17:in 'Kernel#catch'
+web-console (4.3.0) lib/web_console/middleware.rb:17:in 'WebConsole::Middleware#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/show_exceptions.rb:32:in 'ActionDispatch::ShowExceptions#call'
+railties (8.1.4.1) lib/rails/rack/logger.rb:41:in 'Rails::Rack::Logger#call_app'
+railties (8.1.4.1) lib/rails/rack/logger.rb:29:in 'Rails::Rack::Logger#call'
+propshaft (1.3.2) lib/propshaft/quiet_assets.rb:11:in 'Propshaft::QuietAssets#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/remote_ip.rb:99:in 'ActionDispatch::RemoteIp#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/request_id.rb:34:in 'ActionDispatch::RequestId#call'
+rack (3.2.9) lib/rack/method_override.rb:28:in 'Rack::MethodOverride#call'
+rack (3.2.9) lib/rack/runtime.rb:24:in 'Rack::Runtime#call'
+activesupport (8.1.4.1) lib/active_support/cache/strategy/local_cache_middleware.rb:30:in 'ActiveSupport::Cache::Strategy::LocalCache::Middleware#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:61:in 'block in ActionDispatch::ServerTiming#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:26:in 'ActionDispatch::ServerTiming::Subscriber#collect_events'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:60:in 'ActionDispatch::ServerTiming#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+propshaft (1.3.2) lib/propshaft/server.rb:37:in 'Propshaft::Server#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/static.rb:27:in 'ActionDispatch::Static#call'
+rack (3.2.9) lib/rack/sendfile.rb:131:in 'Rack::Sendfile#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/host_authorization.rb:144:in 'ActionDispatch::HostAuthorization#call'
+railties (8.1.4.1) lib/rails/engine.rb:534:in 'Rails::Engine#call'
+puma (8.1.4) lib/puma/configuration.rb:313:in 'Puma::Configuration::ConfigMiddleware#call'
+puma (8.1.4) lib/puma/response.rb:82:in 'block in Puma::Response#handle_request'
+puma (8.1.4) lib/puma/thread_pool.rb:445:in 'Puma::ThreadPool#with_force_shutdown'
+puma (8.1.4) lib/puma/response.rb:81:in 'Puma::Response#handle_request'
+puma (8.1.4) lib/puma/server.rb:560:in 'Puma::Server#process_client'
+puma (8.1.4) lib/puma/server.rb:268:in 'block in Puma::Server#run'
+puma (8.1.4) lib/puma/thread_pool.rb:246:in 'block in Puma::ThreadPool#spawn_thread'
+
+Information for cause: NameError (uninitialized constant SessionsController):
+  
+activesupport (8.1.4.1) lib/active_support/inflector/methods.rb:290:in 'Module#const_get'
+activesupport (8.1.4.1) lib/active_support/inflector/methods.rb:290:in 'ActiveSupport::Inflector#constantize'
+activesupport (8.1.4.1) lib/active_support/core_ext/string/inflections.rb:74:in 'String#constantize'
+actionpack (8.1.4.1) lib/action_dispatch/http/request.rb:98:in 'ActionDispatch::Request#controller_class_for'
+actionpack (8.1.4.1) lib/action_dispatch/http/request.rb:90:in 'ActionDispatch::Request#controller_class'
+actionpack (8.1.4.1) lib/action_dispatch/routing/route_set.rb:61:in 'ActionDispatch::Routing::RouteSet::Dispatcher#controller'
+actionpack (8.1.4.1) lib/action_dispatch/routing/route_set.rb:48:in 'ActionDispatch::Routing::RouteSet::Dispatcher#serve'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:35:in 'block in ActionDispatch::Journey::Router#serve'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:86:in 'block in ActionDispatch::Journey::Router#recognize'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:66:in 'Array#each'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:66:in 'ActionDispatch::Journey::Router#recognize'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:31:in 'ActionDispatch::Journey::Router#serve'
+actionpack (8.1.4.1) lib/action_dispatch/routing/route_set.rb:906:in 'ActionDispatch::Routing::RouteSet#call'
+railties (8.1.4.1) lib/rails/engine/lazy_route_set.rb:93:in 'Rails::Engine::LazyRouteSet#call'
+rack (3.2.9) lib/rack/tempfile_reaper.rb:20:in 'Rack::TempfileReaper#call'
+rack (3.2.9) lib/rack/etag.rb:29:in 'Rack::ETag#call'
+rack (3.2.9) lib/rack/conditional_get.rb:31:in 'Rack::ConditionalGet#call'
+rack (3.2.9) lib/rack/head.rb:15:in 'Rack::Head#call'
+actionpack (8.1.4.1) lib/action_dispatch/http/content_security_policy.rb:38:in 'ActionDispatch::ContentSecurityPolicy::Middleware#call'
+rack-session (2.1.2) lib/rack/session/abstract/id.rb:274:in 'Rack::Session::Abstract::Persisted#context'
+rack-session (2.1.2) lib/rack/session/abstract/id.rb:268:in 'Rack::Session::Abstract::Persisted#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/cookies.rb:723:in 'ActionDispatch::Cookies#call'
+activerecord (8.1.4.1) lib/active_record/migration.rb:671:in 'ActiveRecord::Migration::CheckPending#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/callbacks.rb:31:in 'block in ActionDispatch::Callbacks#call'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:101:in 'ActiveSupport::Callbacks#run_callbacks'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/callbacks.rb:30:in 'ActionDispatch::Callbacks#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/actionable_exceptions.rb:18:in 'ActionDispatch::ActionableExceptions#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/debug_exceptions.rb:31:in 'ActionDispatch::DebugExceptions#call'
+web-console (4.3.0) lib/web_console/middleware.rb:132:in 'WebConsole::Middleware#call_app'
+web-console (4.3.0) lib/web_console/middleware.rb:28:in 'block in WebConsole::Middleware#call'
+web-console (4.3.0) lib/web_console/middleware.rb:17:in 'Kernel#catch'
+web-console (4.3.0) lib/web_console/middleware.rb:17:in 'WebConsole::Middleware#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/show_exceptions.rb:32:in 'ActionDispatch::ShowExceptions#call'
+railties (8.1.4.1) lib/rails/rack/logger.rb:41:in 'Rails::Rack::Logger#call_app'
+railties (8.1.4.1) lib/rails/rack/logger.rb:29:in 'Rails::Rack::Logger#call'
+propshaft (1.3.2) lib/propshaft/quiet_assets.rb:11:in 'Propshaft::QuietAssets#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/remote_ip.rb:99:in 'ActionDispatch::RemoteIp#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/request_id.rb:34:in 'ActionDispatch::RequestId#call'
+rack (3.2.9) lib/rack/method_override.rb:28:in 'Rack::MethodOverride#call'
+rack (3.2.9) lib/rack/runtime.rb:24:in 'Rack::Runtime#call'
+activesupport (8.1.4.1) lib/active_support/cache/strategy/local_cache_middleware.rb:30:in 'ActiveSupport::Cache::Strategy::LocalCache::Middleware#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:61:in 'block in ActionDispatch::ServerTiming#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:26:in 'ActionDispatch::ServerTiming::Subscriber#collect_events'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:60:in 'ActionDispatch::ServerTiming#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+propshaft (1.3.2) lib/propshaft/server.rb:37:in 'Propshaft::Server#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/static.rb:27:in 'ActionDispatch::Static#call'
+rack (3.2.9) lib/rack/sendfile.rb:131:in 'Rack::Sendfile#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/host_authorization.rb:144:in 'ActionDispatch::HostAuthorization#call'
+railties (8.1.4.1) lib/rails/engine.rb:534:in 'Rails::Engine#call'
+puma (8.1.4) lib/puma/configuration.rb:313:in 'Puma::Configuration::ConfigMiddleware#call'
+puma (8.1.4) lib/puma/response.rb:82:in 'block in Puma::Response#handle_request'
+puma (8.1.4) lib/puma/thread_pool.rb:445:in 'Puma::ThreadPool#with_force_shutdown'
+puma (8.1.4) lib/puma/response.rb:81:in 'Puma::Response#handle_request'
+puma (8.1.4) lib/puma/server.rb:560:in 'Puma::Server#process_client'
+puma (8.1.4) lib/puma/server.rb:268:in 'block in Puma::Server#run'
+puma (8.1.4) lib/puma/thread_pool.rb:246:in 'block in Puma::ThreadPool#spawn_thread'
+Started GET "/login" for ::1 at 2026-12-11 23:27:48 -0500
+  
+ArgumentError (Reported error must be an Exception, got: #<SyntaxError:"C:/Users/HP/Desktop/Private_Posts/Private_Posts/Private_Posts/app/controllers/sessions_controller.rb:1: syntax errors found\n\e[1;31m> \e[m\e[2m1 | \e[mclass sessionsController < ApplicationController\r\n  \e[2m  | \e[m      \e[1;31m^~~~~~~~~~~~~~~~~~\e[m unexpected constant path after `class`; class/module name must be CONSTANT\n  \e[2m  | \e[m      \e[1;31m^~~~~~~~~~~~~~~~~~\e[m unexpected constant path after `class`; class/module name must be CONSTANT\n  \e[2m2 | \e[m  def new\r\n  \e[2m3 | \e[m  end\r\n">)
+Caused by: SyntaxError (C:/Users/HP/Desktop/Private_Posts/Private_Posts/Private_Posts/app/controllers/sessions_controller.rb:1: syntax errors found
+[1;31m> [m[2m1 | [mclass sessionsController < ApplicationController
+  [2m  | [m      [1;31m^~~~~~~~~~~~~~~~~~[m unexpected constant path after `class`; class/module name must be CONSTANT
+  [2m  | [m      [1;31m^~~~~~~~~~~~~~~~~~[m unexpected constant path after `class`; class/module name must be CONSTANT
+  [2m2 | [m  def new
+  [2m3 | [m  end
+)
+
+Information for: ArgumentError (Reported error must be an Exception, got: #<SyntaxError:"C:/Users/HP/Desktop/Private_Posts/Private_Posts/Private_Posts/app/controllers/sessions_controller.rb:1: syntax errors found\n\e[1;31m> \e[m\e[2m1 | \e[mclass sessionsController < ApplicationController\r\n  \e[2m  | \e[m      \e[1;31m^~~~~~~~~~~~~~~~~~\e[m unexpected constant path after `class`; class/module name must be CONSTANT\n  \e[2m  | \e[m      \e[1;31m^~~~~~~~~~~~~~~~~~\e[m unexpected constant path after `class`; class/module name must be CONSTANT\n  \e[2m2 | \e[m  def new\r\n  \e[2m3 | \e[m  end\r\n">):
+  
+activesupport (8.1.4.1) lib/active_support/error_reporter.rb:235:in 'ActiveSupport::ErrorReporter#report'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/executor.rb:36:in 'ActionDispatch::Executor#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/actionable_exceptions.rb:18:in 'ActionDispatch::ActionableExceptions#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/debug_exceptions.rb:31:in 'ActionDispatch::DebugExceptions#call'
+web-console (4.3.0) lib/web_console/middleware.rb:132:in 'WebConsole::Middleware#call_app'
+web-console (4.3.0) lib/web_console/middleware.rb:28:in 'block in WebConsole::Middleware#call'
+web-console (4.3.0) lib/web_console/middleware.rb:17:in 'Kernel#catch'
+web-console (4.3.0) lib/web_console/middleware.rb:17:in 'WebConsole::Middleware#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/show_exceptions.rb:32:in 'ActionDispatch::ShowExceptions#call'
+railties (8.1.4.1) lib/rails/rack/logger.rb:41:in 'Rails::Rack::Logger#call_app'
+railties (8.1.4.1) lib/rails/rack/logger.rb:29:in 'Rails::Rack::Logger#call'
+propshaft (1.3.2) lib/propshaft/quiet_assets.rb:11:in 'Propshaft::QuietAssets#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/remote_ip.rb:99:in 'ActionDispatch::RemoteIp#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/request_id.rb:34:in 'ActionDispatch::RequestId#call'
+rack (3.2.9) lib/rack/method_override.rb:28:in 'Rack::MethodOverride#call'
+rack (3.2.9) lib/rack/runtime.rb:24:in 'Rack::Runtime#call'
+activesupport (8.1.4.1) lib/active_support/cache/strategy/local_cache_middleware.rb:30:in 'ActiveSupport::Cache::Strategy::LocalCache::Middleware#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:61:in 'block in ActionDispatch::ServerTiming#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:26:in 'ActionDispatch::ServerTiming::Subscriber#collect_events'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:60:in 'ActionDispatch::ServerTiming#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+propshaft (1.3.2) lib/propshaft/server.rb:37:in 'Propshaft::Server#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/static.rb:27:in 'ActionDispatch::Static#call'
+rack (3.2.9) lib/rack/sendfile.rb:131:in 'Rack::Sendfile#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/host_authorization.rb:144:in 'ActionDispatch::HostAuthorization#call'
+railties (8.1.4.1) lib/rails/engine.rb:534:in 'Rails::Engine#call'
+puma (8.1.4) lib/puma/configuration.rb:313:in 'Puma::Configuration::ConfigMiddleware#call'
+puma (8.1.4) lib/puma/response.rb:82:in 'block in Puma::Response#handle_request'
+puma (8.1.4) lib/puma/thread_pool.rb:445:in 'Puma::ThreadPool#with_force_shutdown'
+puma (8.1.4) lib/puma/response.rb:81:in 'Puma::Response#handle_request'
+puma (8.1.4) lib/puma/server.rb:560:in 'Puma::Server#process_client'
+puma (8.1.4) lib/puma/server.rb:268:in 'block in Puma::Server#run'
+puma (8.1.4) lib/puma/thread_pool.rb:246:in 'block in Puma::ThreadPool#spawn_thread'
+
+Information for cause: SyntaxError (C:/Users/HP/Desktop/Private_Posts/Private_Posts/Private_Posts/app/controllers/sessions_controller.rb:1: syntax errors found
+[1;31m> [m[2m1 | [mclass sessionsController < ApplicationController
+  [2m  | [m      [1;31m^~~~~~~~~~~~~~~~~~[m unexpected constant path after `class`; class/module name must be CONSTANT
+  [2m  | [m      [1;31m^~~~~~~~~~~~~~~~~~[m unexpected constant path after `class`; class/module name must be CONSTANT
+  [2m2 | [m  def new
+  [2m3 | [m  end
+):
+  
+app/controllers/sessions_controller.rb:1: syntax errors found
+Started GET "/Private_Posts" for ::1 at 2026-12-11 23:29:52 -0500
+  
+ActionController::RoutingError (No route matches [GET] "/Private_Posts"):
+  
+Started GET "/animals" for ::1 at 2026-12-11 23:29:53 -0500
+  
+ActionController::RoutingError (No route matches [GET] "/animals"):
+  
+Started GET "/animals" for ::1 at 2026-12-11 23:29:55 -0500
+  
+ActionController::RoutingError (No route matches [GET] "/animals"):
+  
+Started GET "/animals" for ::1 at 2026-12-11 23:29:56 -0500
+  
+ActionController::RoutingError (No route matches [GET] "/animals"):
+  
+Started GET "/posts/new" for ::1 at 2026-12-11 23:30:01 -0500
+Processing by PostsController#new as HTML
+Completed 500 Internal Server Error in 7ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+  
+NoMethodError (undefined method 'require_login' for an instance of PostsController):
+  
+railties (8.1.4.1) lib/rails/engine/lazy_route_set.rb:59:in 'Rails::Engine::LazyRouteSet::MountedHelpers#method_missing'
+railties (8.1.4.1) lib/rails/engine/lazy_route_set.rb:148:in 'method_missing'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:362:in 'block in ActiveSupport::Callbacks::CallTemplate::MethodCall#make_lambda'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:179:in 'block in ActiveSupport::Callbacks::Filters::Before#call'
+actionpack (8.1.4.1) lib/abstract_controller/callbacks.rb:36:in 'block (2 levels) in <module:Callbacks>'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:180:in 'ActiveSupport::Callbacks::Filters::Before#call'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:560:in 'block in ActiveSupport::Callbacks::CallbackSequence#invoke_before'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:560:in 'Array#each'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:560:in 'ActiveSupport::Callbacks::CallbackSequence#invoke_before'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:119:in 'block in ActiveSupport::Callbacks#run_callbacks'
+turbo-rails (2.0.23) lib/turbo-rails.rb:24:in 'Turbo.with_request_id'
+turbo-rails (2.0.23) app/controllers/concerns/turbo/request_id_tracking.rb:10:in 'Turbo::RequestIdTracking#turbo_tracking_request_id'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:130:in 'block in ActiveSupport::Callbacks#run_callbacks'
+actiontext (8.1.4.1) lib/action_text/rendering.rb:24:in 'ActionText::Rendering::ClassMethods#with_renderer'
+actiontext (8.1.4.1) lib/action_text/engine.rb:72:in 'block (4 levels) in <class:Engine>'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:130:in 'BasicObject#instance_exec'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:130:in 'block in ActiveSupport::Callbacks#run_callbacks'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:141:in 'ActiveSupport::Callbacks#run_callbacks'
+actionpack (8.1.4.1) lib/abstract_controller/callbacks.rb:266:in 'AbstractController::Callbacks#process_action'
+actionpack (8.1.4.1) lib/action_controller/metal/rescue.rb:36:in 'ActionController::Rescue#process_action'
+actionpack (8.1.4.1) lib/action_controller/metal/instrumentation.rb:76:in 'block in ActionController::Instrumentation#process_action'
+activesupport (8.1.4.1) lib/active_support/notifications.rb:210:in 'block in ActiveSupport::Notifications.instrument'
+activesupport (8.1.4.1) lib/active_support/notifications/instrumenter.rb:58:in 'ActiveSupport::Notifications::Instrumenter#instrument'
+activesupport (8.1.4.1) lib/active_support/notifications.rb:210:in 'ActiveSupport::Notifications.instrument'
+actionpack (8.1.4.1) lib/action_controller/metal/instrumentation.rb:75:in 'ActionController::Instrumentation#process_action'
+actionpack (8.1.4.1) lib/action_controller/metal/params_wrapper.rb:259:in 'ActionController::ParamsWrapper#process_action'
+activerecord (8.1.4.1) lib/active_record/railties/controller_runtime.rb:39:in 'ActiveRecord::Railties::ControllerRuntime#process_action'
+actionpack (8.1.4.1) lib/abstract_controller/base.rb:154:in 'AbstractController::Base#process'
+actionview (8.1.4.1) lib/action_view/rendering.rb:40:in 'ActionView::Rendering#process'
+actionpack (8.1.4.1) lib/action_controller/metal.rb:252:in 'ActionController::Metal#dispatch'
+actionpack (8.1.4.1) lib/action_controller/metal.rb:335:in 'ActionController::Metal.dispatch'
+actionpack (8.1.4.1) lib/action_dispatch/routing/route_set.rb:65:in 'ActionDispatch::Routing::RouteSet::Dispatcher#dispatch'
+actionpack (8.1.4.1) lib/action_dispatch/routing/route_set.rb:50:in 'ActionDispatch::Routing::RouteSet::Dispatcher#serve'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:35:in 'block in ActionDispatch::Journey::Router#serve'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:86:in 'block in ActionDispatch::Journey::Router#recognize'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:66:in 'Array#each'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:66:in 'ActionDispatch::Journey::Router#recognize'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:31:in 'ActionDispatch::Journey::Router#serve'
+actionpack (8.1.4.1) lib/action_dispatch/routing/route_set.rb:906:in 'ActionDispatch::Routing::RouteSet#call'
+railties (8.1.4.1) lib/rails/engine/lazy_route_set.rb:93:in 'Rails::Engine::LazyRouteSet#call'
+rack (3.2.9) lib/rack/tempfile_reaper.rb:20:in 'Rack::TempfileReaper#call'
+rack (3.2.9) lib/rack/etag.rb:29:in 'Rack::ETag#call'
+rack (3.2.9) lib/rack/conditional_get.rb:31:in 'Rack::ConditionalGet#call'
+rack (3.2.9) lib/rack/head.rb:15:in 'Rack::Head#call'
+actionpack (8.1.4.1) lib/action_dispatch/http/content_security_policy.rb:38:in 'ActionDispatch::ContentSecurityPolicy::Middleware#call'
+rack-session (2.1.2) lib/rack/session/abstract/id.rb:274:in 'Rack::Session::Abstract::Persisted#context'
+rack-session (2.1.2) lib/rack/session/abstract/id.rb:268:in 'Rack::Session::Abstract::Persisted#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/cookies.rb:723:in 'ActionDispatch::Cookies#call'
+activerecord (8.1.4.1) lib/active_record/migration.rb:671:in 'ActiveRecord::Migration::CheckPending#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/callbacks.rb:31:in 'block in ActionDispatch::Callbacks#call'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:101:in 'ActiveSupport::Callbacks#run_callbacks'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/callbacks.rb:30:in 'ActionDispatch::Callbacks#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/actionable_exceptions.rb:18:in 'ActionDispatch::ActionableExceptions#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/debug_exceptions.rb:31:in 'ActionDispatch::DebugExceptions#call'
+web-console (4.3.0) lib/web_console/middleware.rb:132:in 'WebConsole::Middleware#call_app'
+web-console (4.3.0) lib/web_console/middleware.rb:28:in 'block in WebConsole::Middleware#call'
+web-console (4.3.0) lib/web_console/middleware.rb:17:in 'Kernel#catch'
+web-console (4.3.0) lib/web_console/middleware.rb:17:in 'WebConsole::Middleware#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/show_exceptions.rb:32:in 'ActionDispatch::ShowExceptions#call'
+railties (8.1.4.1) lib/rails/rack/logger.rb:41:in 'Rails::Rack::Logger#call_app'
+railties (8.1.4.1) lib/rails/rack/logger.rb:29:in 'Rails::Rack::Logger#call'
+propshaft (1.3.2) lib/propshaft/quiet_assets.rb:11:in 'Propshaft::QuietAssets#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/remote_ip.rb:99:in 'ActionDispatch::RemoteIp#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/request_id.rb:34:in 'ActionDispatch::RequestId#call'
+rack (3.2.9) lib/rack/method_override.rb:28:in 'Rack::MethodOverride#call'
+rack (3.2.9) lib/rack/runtime.rb:24:in 'Rack::Runtime#call'
+activesupport (8.1.4.1) lib/active_support/cache/strategy/local_cache_middleware.rb:30:in 'ActiveSupport::Cache::Strategy::LocalCache::Middleware#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:61:in 'block in ActionDispatch::ServerTiming#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:26:in 'ActionDispatch::ServerTiming::Subscriber#collect_events'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:60:in 'ActionDispatch::ServerTiming#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+propshaft (1.3.2) lib/propshaft/server.rb:37:in 'Propshaft::Server#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/static.rb:27:in 'ActionDispatch::Static#call'
+rack (3.2.9) lib/rack/sendfile.rb:131:in 'Rack::Sendfile#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/host_authorization.rb:144:in 'ActionDispatch::HostAuthorization#call'
+railties (8.1.4.1) lib/rails/engine.rb:534:in 'Rails::Engine#call'
+puma (8.1.4) lib/puma/configuration.rb:313:in 'Puma::Configuration::ConfigMiddleware#call'
+puma (8.1.4) lib/puma/response.rb:82:in 'block in Puma::Response#handle_request'
+puma (8.1.4) lib/puma/thread_pool.rb:445:in 'Puma::ThreadPool#with_force_shutdown'
+puma (8.1.4) lib/puma/response.rb:81:in 'Puma::Response#handle_request'
+puma (8.1.4) lib/puma/server.rb:560:in 'Puma::Server#process_client'
+puma (8.1.4) lib/puma/server.rb:268:in 'block in Puma::Server#run'
+puma (8.1.4) lib/puma/thread_pool.rb:246:in 'block in Puma::ThreadPool#spawn_thread'
+Started GET "/login" for ::1 at 2026-12-11 23:31:37 -0500
+  
+ArgumentError (Reported error must be an Exception, got: #<SyntaxError:"C:/Users/HP/Desktop/Private_Posts/Private_Posts/Private_Posts/app/controllers/sessions_controller.rb:1: syntax errors found\n\e[1;31m> \e[m\e[2m1 | \e[mclass sessionsController < ApplicationController\r\n  \e[2m  | \e[m      \e[1;31m^~~~~~~~~~~~~~~~~~\e[m unexpected constant path after `class`; class/module name must be CONSTANT\n  \e[2m  | \e[m      \e[1;31m^~~~~~~~~~~~~~~~~~\e[m unexpected constant path after `class`; class/module name must be CONSTANT\n  \e[2m2 | \e[m  def new\r\n  \e[2m3 | \e[m  end\r\n">)
+Caused by: SyntaxError (C:/Users/HP/Desktop/Private_Posts/Private_Posts/Private_Posts/app/controllers/sessions_controller.rb:1: syntax errors found
+[1;31m> [m[2m1 | [mclass sessionsController < ApplicationController
+  [2m  | [m      [1;31m^~~~~~~~~~~~~~~~~~[m unexpected constant path after `class`; class/module name must be CONSTANT
+  [2m  | [m      [1;31m^~~~~~~~~~~~~~~~~~[m unexpected constant path after `class`; class/module name must be CONSTANT
+  [2m2 | [m  def new
+  [2m3 | [m  end
+)
+
+Information for: ArgumentError (Reported error must be an Exception, got: #<SyntaxError:"C:/Users/HP/Desktop/Private_Posts/Private_Posts/Private_Posts/app/controllers/sessions_controller.rb:1: syntax errors found\n\e[1;31m> \e[m\e[2m1 | \e[mclass sessionsController < ApplicationController\r\n  \e[2m  | \e[m      \e[1;31m^~~~~~~~~~~~~~~~~~\e[m unexpected constant path after `class`; class/module name must be CONSTANT\n  \e[2m  | \e[m      \e[1;31m^~~~~~~~~~~~~~~~~~\e[m unexpected constant path after `class`; class/module name must be CONSTANT\n  \e[2m2 | \e[m  def new\r\n  \e[2m3 | \e[m  end\r\n">):
+  
+activesupport (8.1.4.1) lib/active_support/error_reporter.rb:235:in 'ActiveSupport::ErrorReporter#report'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/executor.rb:36:in 'ActionDispatch::Executor#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/actionable_exceptions.rb:18:in 'ActionDispatch::ActionableExceptions#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/debug_exceptions.rb:31:in 'ActionDispatch::DebugExceptions#call'
+web-console (4.3.0) lib/web_console/middleware.rb:132:in 'WebConsole::Middleware#call_app'
+web-console (4.3.0) lib/web_console/middleware.rb:28:in 'block in WebConsole::Middleware#call'
+web-console (4.3.0) lib/web_console/middleware.rb:17:in 'Kernel#catch'
+web-console (4.3.0) lib/web_console/middleware.rb:17:in 'WebConsole::Middleware#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/show_exceptions.rb:32:in 'ActionDispatch::ShowExceptions#call'
+railties (8.1.4.1) lib/rails/rack/logger.rb:41:in 'Rails::Rack::Logger#call_app'
+railties (8.1.4.1) lib/rails/rack/logger.rb:29:in 'Rails::Rack::Logger#call'
+propshaft (1.3.2) lib/propshaft/quiet_assets.rb:11:in 'Propshaft::QuietAssets#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/remote_ip.rb:99:in 'ActionDispatch::RemoteIp#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/request_id.rb:34:in 'ActionDispatch::RequestId#call'
+rack (3.2.9) lib/rack/method_override.rb:28:in 'Rack::MethodOverride#call'
+rack (3.2.9) lib/rack/runtime.rb:24:in 'Rack::Runtime#call'
+activesupport (8.1.4.1) lib/active_support/cache/strategy/local_cache_middleware.rb:30:in 'ActiveSupport::Cache::Strategy::LocalCache::Middleware#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:61:in 'block in ActionDispatch::ServerTiming#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:26:in 'ActionDispatch::ServerTiming::Subscriber#collect_events'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:60:in 'ActionDispatch::ServerTiming#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+propshaft (1.3.2) lib/propshaft/server.rb:37:in 'Propshaft::Server#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/static.rb:27:in 'ActionDispatch::Static#call'
+rack (3.2.9) lib/rack/sendfile.rb:131:in 'Rack::Sendfile#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/host_authorization.rb:144:in 'ActionDispatch::HostAuthorization#call'
+railties (8.1.4.1) lib/rails/engine.rb:534:in 'Rails::Engine#call'
+puma (8.1.4) lib/puma/configuration.rb:313:in 'Puma::Configuration::ConfigMiddleware#call'
+puma (8.1.4) lib/puma/response.rb:82:in 'block in Puma::Response#handle_request'
+puma (8.1.4) lib/puma/thread_pool.rb:445:in 'Puma::ThreadPool#with_force_shutdown'
+puma (8.1.4) lib/puma/response.rb:81:in 'Puma::Response#handle_request'
+puma (8.1.4) lib/puma/server.rb:560:in 'Puma::Server#process_client'
+puma (8.1.4) lib/puma/server.rb:268:in 'block in Puma::Server#run'
+puma (8.1.4) lib/puma/thread_pool.rb:246:in 'block in Puma::ThreadPool#spawn_thread'
+
+Information for cause: SyntaxError (C:/Users/HP/Desktop/Private_Posts/Private_Posts/Private_Posts/app/controllers/sessions_controller.rb:1: syntax errors found
+[1;31m> [m[2m1 | [mclass sessionsController < ApplicationController
+  [2m  | [m      [1;31m^~~~~~~~~~~~~~~~~~[m unexpected constant path after `class`; class/module name must be CONSTANT
+  [2m  | [m      [1;31m^~~~~~~~~~~~~~~~~~[m unexpected constant path after `class`; class/module name must be CONSTANT
+  [2m2 | [m  def new
+  [2m3 | [m  end
+):
+  
+app/controllers/sessions_controller.rb:1: syntax errors found
+Started GET "/login" for ::1 at 2026-12-11 23:31:38 -0500
+  
+ArgumentError (Reported error must be an Exception, got: #<SyntaxError:"C:/Users/HP/Desktop/Private_Posts/Private_Posts/Private_Posts/app/controllers/sessions_controller.rb:1: syntax errors found\n\e[1;31m> \e[m\e[2m1 | \e[mclass sessionsController < ApplicationController\r\n  \e[2m  | \e[m      \e[1;31m^~~~~~~~~~~~~~~~~~\e[m unexpected constant path after `class`; class/module name must be CONSTANT\n  \e[2m  | \e[m      \e[1;31m^~~~~~~~~~~~~~~~~~\e[m unexpected constant path after `class`; class/module name must be CONSTANT\n  \e[2m2 | \e[m  def new\r\n  \e[2m3 | \e[m  end\r\n">)
+Caused by: SyntaxError (C:/Users/HP/Desktop/Private_Posts/Private_Posts/Private_Posts/app/controllers/sessions_controller.rb:1: syntax errors found
+[1;31m> [m[2m1 | [mclass sessionsController < ApplicationController
+  [2m  | [m      [1;31m^~~~~~~~~~~~~~~~~~[m unexpected constant path after `class`; class/module name must be CONSTANT
+  [2m  | [m      [1;31m^~~~~~~~~~~~~~~~~~[m unexpected constant path after `class`; class/module name must be CONSTANT
+  [2m2 | [m  def new
+  [2m3 | [m  end
+)
+
+Information for: ArgumentError (Reported error must be an Exception, got: #<SyntaxError:"C:/Users/HP/Desktop/Private_Posts/Private_Posts/Private_Posts/app/controllers/sessions_controller.rb:1: syntax errors found\n\e[1;31m> \e[m\e[2m1 | \e[mclass sessionsController < ApplicationController\r\n  \e[2m  | \e[m      \e[1;31m^~~~~~~~~~~~~~~~~~\e[m unexpected constant path after `class`; class/module name must be CONSTANT\n  \e[2m  | \e[m      \e[1;31m^~~~~~~~~~~~~~~~~~\e[m unexpected constant path after `class`; class/module name must be CONSTANT\n  \e[2m2 | \e[m  def new\r\n  \e[2m3 | \e[m  end\r\n">):
+  
+activesupport (8.1.4.1) lib/active_support/error_reporter.rb:235:in 'ActiveSupport::ErrorReporter#report'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/executor.rb:36:in 'ActionDispatch::Executor#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/actionable_exceptions.rb:18:in 'ActionDispatch::ActionableExceptions#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/debug_exceptions.rb:31:in 'ActionDispatch::DebugExceptions#call'
+web-console (4.3.0) lib/web_console/middleware.rb:132:in 'WebConsole::Middleware#call_app'
+web-console (4.3.0) lib/web_console/middleware.rb:28:in 'block in WebConsole::Middleware#call'
+web-console (4.3.0) lib/web_console/middleware.rb:17:in 'Kernel#catch'
+web-console (4.3.0) lib/web_console/middleware.rb:17:in 'WebConsole::Middleware#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/show_exceptions.rb:32:in 'ActionDispatch::ShowExceptions#call'
+railties (8.1.4.1) lib/rails/rack/logger.rb:41:in 'Rails::Rack::Logger#call_app'
+railties (8.1.4.1) lib/rails/rack/logger.rb:29:in 'Rails::Rack::Logger#call'
+propshaft (1.3.2) lib/propshaft/quiet_assets.rb:11:in 'Propshaft::QuietAssets#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/remote_ip.rb:99:in 'ActionDispatch::RemoteIp#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/request_id.rb:34:in 'ActionDispatch::RequestId#call'
+rack (3.2.9) lib/rack/method_override.rb:28:in 'Rack::MethodOverride#call'
+rack (3.2.9) lib/rack/runtime.rb:24:in 'Rack::Runtime#call'
+activesupport (8.1.4.1) lib/active_support/cache/strategy/local_cache_middleware.rb:30:in 'ActiveSupport::Cache::Strategy::LocalCache::Middleware#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:61:in 'block in ActionDispatch::ServerTiming#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:26:in 'ActionDispatch::ServerTiming::Subscriber#collect_events'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:60:in 'ActionDispatch::ServerTiming#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+propshaft (1.3.2) lib/propshaft/server.rb:37:in 'Propshaft::Server#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/static.rb:27:in 'ActionDispatch::Static#call'
+rack (3.2.9) lib/rack/sendfile.rb:131:in 'Rack::Sendfile#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/host_authorization.rb:144:in 'ActionDispatch::HostAuthorization#call'
+railties (8.1.4.1) lib/rails/engine.rb:534:in 'Rails::Engine#call'
+puma (8.1.4) lib/puma/configuration.rb:313:in 'Puma::Configuration::ConfigMiddleware#call'
+puma (8.1.4) lib/puma/response.rb:82:in 'block in Puma::Response#handle_request'
+puma (8.1.4) lib/puma/thread_pool.rb:445:in 'Puma::ThreadPool#with_force_shutdown'
+puma (8.1.4) lib/puma/response.rb:81:in 'Puma::Response#handle_request'
+puma (8.1.4) lib/puma/server.rb:560:in 'Puma::Server#process_client'
+puma (8.1.4) lib/puma/server.rb:268:in 'block in Puma::Server#run'
+puma (8.1.4) lib/puma/thread_pool.rb:246:in 'block in Puma::ThreadPool#spawn_thread'
+
+Information for cause: SyntaxError (C:/Users/HP/Desktop/Private_Posts/Private_Posts/Private_Posts/app/controllers/sessions_controller.rb:1: syntax errors found
+[1;31m> [m[2m1 | [mclass sessionsController < ApplicationController
+  [2m  | [m      [1;31m^~~~~~~~~~~~~~~~~~[m unexpected constant path after `class`; class/module name must be CONSTANT
+  [2m  | [m      [1;31m^~~~~~~~~~~~~~~~~~[m unexpected constant path after `class`; class/module name must be CONSTANT
+  [2m2 | [m  def new
+  [2m3 | [m  end
+):
+  
+app/controllers/sessions_controller.rb:1: syntax errors found
+Started GET "/posts/new" for ::1 at 2026-12-11 23:33:05 -0500
+Processing by PostsController#new as HTML
+Completed 500 Internal Server Error in 10ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+  
+NoMethodError (undefined method 'require_login' for an instance of PostsController):
+  
+railties (8.1.4.1) lib/rails/engine/lazy_route_set.rb:59:in 'Rails::Engine::LazyRouteSet::MountedHelpers#method_missing'
+railties (8.1.4.1) lib/rails/engine/lazy_route_set.rb:148:in 'method_missing'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:362:in 'block in ActiveSupport::Callbacks::CallTemplate::MethodCall#make_lambda'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:179:in 'block in ActiveSupport::Callbacks::Filters::Before#call'
+actionpack (8.1.4.1) lib/abstract_controller/callbacks.rb:36:in 'block (2 levels) in <module:Callbacks>'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:180:in 'ActiveSupport::Callbacks::Filters::Before#call'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:560:in 'block in ActiveSupport::Callbacks::CallbackSequence#invoke_before'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:560:in 'Array#each'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:560:in 'ActiveSupport::Callbacks::CallbackSequence#invoke_before'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:119:in 'block in ActiveSupport::Callbacks#run_callbacks'
+turbo-rails (2.0.23) lib/turbo-rails.rb:24:in 'Turbo.with_request_id'
+turbo-rails (2.0.23) app/controllers/concerns/turbo/request_id_tracking.rb:10:in 'Turbo::RequestIdTracking#turbo_tracking_request_id'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:130:in 'block in ActiveSupport::Callbacks#run_callbacks'
+actiontext (8.1.4.1) lib/action_text/rendering.rb:24:in 'ActionText::Rendering::ClassMethods#with_renderer'
+actiontext (8.1.4.1) lib/action_text/engine.rb:72:in 'block (4 levels) in <class:Engine>'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:130:in 'BasicObject#instance_exec'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:130:in 'block in ActiveSupport::Callbacks#run_callbacks'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:141:in 'ActiveSupport::Callbacks#run_callbacks'
+actionpack (8.1.4.1) lib/abstract_controller/callbacks.rb:266:in 'AbstractController::Callbacks#process_action'
+actionpack (8.1.4.1) lib/action_controller/metal/rescue.rb:36:in 'ActionController::Rescue#process_action'
+actionpack (8.1.4.1) lib/action_controller/metal/instrumentation.rb:76:in 'block in ActionController::Instrumentation#process_action'
+activesupport (8.1.4.1) lib/active_support/notifications.rb:210:in 'block in ActiveSupport::Notifications.instrument'
+activesupport (8.1.4.1) lib/active_support/notifications/instrumenter.rb:58:in 'ActiveSupport::Notifications::Instrumenter#instrument'
+activesupport (8.1.4.1) lib/active_support/notifications.rb:210:in 'ActiveSupport::Notifications.instrument'
+actionpack (8.1.4.1) lib/action_controller/metal/instrumentation.rb:75:in 'ActionController::Instrumentation#process_action'
+actionpack (8.1.4.1) lib/action_controller/metal/params_wrapper.rb:259:in 'ActionController::ParamsWrapper#process_action'
+activerecord (8.1.4.1) lib/active_record/railties/controller_runtime.rb:39:in 'ActiveRecord::Railties::ControllerRuntime#process_action'
+actionpack (8.1.4.1) lib/abstract_controller/base.rb:154:in 'AbstractController::Base#process'
+actionview (8.1.4.1) lib/action_view/rendering.rb:40:in 'ActionView::Rendering#process'
+actionpack (8.1.4.1) lib/action_controller/metal.rb:252:in 'ActionController::Metal#dispatch'
+actionpack (8.1.4.1) lib/action_controller/metal.rb:335:in 'ActionController::Metal.dispatch'
+actionpack (8.1.4.1) lib/action_dispatch/routing/route_set.rb:65:in 'ActionDispatch::Routing::RouteSet::Dispatcher#dispatch'
+actionpack (8.1.4.1) lib/action_dispatch/routing/route_set.rb:50:in 'ActionDispatch::Routing::RouteSet::Dispatcher#serve'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:35:in 'block in ActionDispatch::Journey::Router#serve'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:86:in 'block in ActionDispatch::Journey::Router#recognize'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:66:in 'Array#each'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:66:in 'ActionDispatch::Journey::Router#recognize'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:31:in 'ActionDispatch::Journey::Router#serve'
+actionpack (8.1.4.1) lib/action_dispatch/routing/route_set.rb:906:in 'ActionDispatch::Routing::RouteSet#call'
+railties (8.1.4.1) lib/rails/engine/lazy_route_set.rb:93:in 'Rails::Engine::LazyRouteSet#call'
+rack (3.2.9) lib/rack/tempfile_reaper.rb:20:in 'Rack::TempfileReaper#call'
+rack (3.2.9) lib/rack/etag.rb:29:in 'Rack::ETag#call'
+rack (3.2.9) lib/rack/conditional_get.rb:31:in 'Rack::ConditionalGet#call'
+rack (3.2.9) lib/rack/head.rb:15:in 'Rack::Head#call'
+actionpack (8.1.4.1) lib/action_dispatch/http/content_security_policy.rb:38:in 'ActionDispatch::ContentSecurityPolicy::Middleware#call'
+rack-session (2.1.2) lib/rack/session/abstract/id.rb:274:in 'Rack::Session::Abstract::Persisted#context'
+rack-session (2.1.2) lib/rack/session/abstract/id.rb:268:in 'Rack::Session::Abstract::Persisted#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/cookies.rb:723:in 'ActionDispatch::Cookies#call'
+activerecord (8.1.4.1) lib/active_record/migration.rb:671:in 'ActiveRecord::Migration::CheckPending#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/callbacks.rb:31:in 'block in ActionDispatch::Callbacks#call'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:101:in 'ActiveSupport::Callbacks#run_callbacks'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/callbacks.rb:30:in 'ActionDispatch::Callbacks#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/actionable_exceptions.rb:18:in 'ActionDispatch::ActionableExceptions#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/debug_exceptions.rb:31:in 'ActionDispatch::DebugExceptions#call'
+web-console (4.3.0) lib/web_console/middleware.rb:132:in 'WebConsole::Middleware#call_app'
+web-console (4.3.0) lib/web_console/middleware.rb:28:in 'block in WebConsole::Middleware#call'
+web-console (4.3.0) lib/web_console/middleware.rb:17:in 'Kernel#catch'
+web-console (4.3.0) lib/web_console/middleware.rb:17:in 'WebConsole::Middleware#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/show_exceptions.rb:32:in 'ActionDispatch::ShowExceptions#call'
+railties (8.1.4.1) lib/rails/rack/logger.rb:41:in 'Rails::Rack::Logger#call_app'
+railties (8.1.4.1) lib/rails/rack/logger.rb:29:in 'Rails::Rack::Logger#call'
+propshaft (1.3.2) lib/propshaft/quiet_assets.rb:11:in 'Propshaft::QuietAssets#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/remote_ip.rb:99:in 'ActionDispatch::RemoteIp#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/request_id.rb:34:in 'ActionDispatch::RequestId#call'
+rack (3.2.9) lib/rack/method_override.rb:28:in 'Rack::MethodOverride#call'
+rack (3.2.9) lib/rack/runtime.rb:24:in 'Rack::Runtime#call'
+activesupport (8.1.4.1) lib/active_support/cache/strategy/local_cache_middleware.rb:30:in 'ActiveSupport::Cache::Strategy::LocalCache::Middleware#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:61:in 'block in ActionDispatch::ServerTiming#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:26:in 'ActionDispatch::ServerTiming::Subscriber#collect_events'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:60:in 'ActionDispatch::ServerTiming#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+propshaft (1.3.2) lib/propshaft/server.rb:37:in 'Propshaft::Server#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/static.rb:27:in 'ActionDispatch::Static#call'
+rack (3.2.9) lib/rack/sendfile.rb:131:in 'Rack::Sendfile#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/host_authorization.rb:144:in 'ActionDispatch::HostAuthorization#call'
+railties (8.1.4.1) lib/rails/engine.rb:534:in 'Rails::Engine#call'
+puma (8.1.4) lib/puma/configuration.rb:313:in 'Puma::Configuration::ConfigMiddleware#call'
+puma (8.1.4) lib/puma/response.rb:82:in 'block in Puma::Response#handle_request'
+puma (8.1.4) lib/puma/thread_pool.rb:445:in 'Puma::ThreadPool#with_force_shutdown'
+puma (8.1.4) lib/puma/response.rb:81:in 'Puma::Response#handle_request'
+puma (8.1.4) lib/puma/server.rb:560:in 'Puma::Server#process_client'
+puma (8.1.4) lib/puma/server.rb:268:in 'block in Puma::Server#run'
+puma (8.1.4) lib/puma/thread_pool.rb:246:in 'block in Puma::ThreadPool#spawn_thread'
+Started GET "/posts/new" for ::1 at 2026-12-11 23:33:05 -0500
+Processing by PostsController#new as HTML
+Completed 500 Internal Server Error in 10ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+  
+NoMethodError (undefined method 'require_login' for an instance of PostsController):
+  
+railties (8.1.4.1) lib/rails/engine/lazy_route_set.rb:59:in 'Rails::Engine::LazyRouteSet::MountedHelpers#method_missing'
+railties (8.1.4.1) lib/rails/engine/lazy_route_set.rb:148:in 'method_missing'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:362:in 'block in ActiveSupport::Callbacks::CallTemplate::MethodCall#make_lambda'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:179:in 'block in ActiveSupport::Callbacks::Filters::Before#call'
+actionpack (8.1.4.1) lib/abstract_controller/callbacks.rb:36:in 'block (2 levels) in <module:Callbacks>'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:180:in 'ActiveSupport::Callbacks::Filters::Before#call'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:560:in 'block in ActiveSupport::Callbacks::CallbackSequence#invoke_before'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:560:in 'Array#each'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:560:in 'ActiveSupport::Callbacks::CallbackSequence#invoke_before'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:119:in 'block in ActiveSupport::Callbacks#run_callbacks'
+turbo-rails (2.0.23) lib/turbo-rails.rb:24:in 'Turbo.with_request_id'
+turbo-rails (2.0.23) app/controllers/concerns/turbo/request_id_tracking.rb:10:in 'Turbo::RequestIdTracking#turbo_tracking_request_id'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:130:in 'block in ActiveSupport::Callbacks#run_callbacks'
+actiontext (8.1.4.1) lib/action_text/rendering.rb:24:in 'ActionText::Rendering::ClassMethods#with_renderer'
+actiontext (8.1.4.1) lib/action_text/engine.rb:72:in 'block (4 levels) in <class:Engine>'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:130:in 'BasicObject#instance_exec'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:130:in 'block in ActiveSupport::Callbacks#run_callbacks'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:141:in 'ActiveSupport::Callbacks#run_callbacks'
+actionpack (8.1.4.1) lib/abstract_controller/callbacks.rb:266:in 'AbstractController::Callbacks#process_action'
+actionpack (8.1.4.1) lib/action_controller/metal/rescue.rb:36:in 'ActionController::Rescue#process_action'
+actionpack (8.1.4.1) lib/action_controller/metal/instrumentation.rb:76:in 'block in ActionController::Instrumentation#process_action'
+activesupport (8.1.4.1) lib/active_support/notifications.rb:210:in 'block in ActiveSupport::Notifications.instrument'
+activesupport (8.1.4.1) lib/active_support/notifications/instrumenter.rb:58:in 'ActiveSupport::Notifications::Instrumenter#instrument'
+activesupport (8.1.4.1) lib/active_support/notifications.rb:210:in 'ActiveSupport::Notifications.instrument'
+actionpack (8.1.4.1) lib/action_controller/metal/instrumentation.rb:75:in 'ActionController::Instrumentation#process_action'
+actionpack (8.1.4.1) lib/action_controller/metal/params_wrapper.rb:259:in 'ActionController::ParamsWrapper#process_action'
+activerecord (8.1.4.1) lib/active_record/railties/controller_runtime.rb:39:in 'ActiveRecord::Railties::ControllerRuntime#process_action'
+actionpack (8.1.4.1) lib/abstract_controller/base.rb:154:in 'AbstractController::Base#process'
+actionview (8.1.4.1) lib/action_view/rendering.rb:40:in 'ActionView::Rendering#process'
+actionpack (8.1.4.1) lib/action_controller/metal.rb:252:in 'ActionController::Metal#dispatch'
+actionpack (8.1.4.1) lib/action_controller/metal.rb:335:in 'ActionController::Metal.dispatch'
+actionpack (8.1.4.1) lib/action_dispatch/routing/route_set.rb:65:in 'ActionDispatch::Routing::RouteSet::Dispatcher#dispatch'
+actionpack (8.1.4.1) lib/action_dispatch/routing/route_set.rb:50:in 'ActionDispatch::Routing::RouteSet::Dispatcher#serve'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:35:in 'block in ActionDispatch::Journey::Router#serve'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:86:in 'block in ActionDispatch::Journey::Router#recognize'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:66:in 'Array#each'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:66:in 'ActionDispatch::Journey::Router#recognize'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:31:in 'ActionDispatch::Journey::Router#serve'
+actionpack (8.1.4.1) lib/action_dispatch/routing/route_set.rb:906:in 'ActionDispatch::Routing::RouteSet#call'
+railties (8.1.4.1) lib/rails/engine/lazy_route_set.rb:93:in 'Rails::Engine::LazyRouteSet#call'
+rack (3.2.9) lib/rack/tempfile_reaper.rb:20:in 'Rack::TempfileReaper#call'
+rack (3.2.9) lib/rack/etag.rb:29:in 'Rack::ETag#call'
+rack (3.2.9) lib/rack/conditional_get.rb:31:in 'Rack::ConditionalGet#call'
+rack (3.2.9) lib/rack/head.rb:15:in 'Rack::Head#call'
+actionpack (8.1.4.1) lib/action_dispatch/http/content_security_policy.rb:38:in 'ActionDispatch::ContentSecurityPolicy::Middleware#call'
+rack-session (2.1.2) lib/rack/session/abstract/id.rb:274:in 'Rack::Session::Abstract::Persisted#context'
+rack-session (2.1.2) lib/rack/session/abstract/id.rb:268:in 'Rack::Session::Abstract::Persisted#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/cookies.rb:723:in 'ActionDispatch::Cookies#call'
+activerecord (8.1.4.1) lib/active_record/migration.rb:671:in 'ActiveRecord::Migration::CheckPending#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/callbacks.rb:31:in 'block in ActionDispatch::Callbacks#call'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:101:in 'ActiveSupport::Callbacks#run_callbacks'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/callbacks.rb:30:in 'ActionDispatch::Callbacks#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/actionable_exceptions.rb:18:in 'ActionDispatch::ActionableExceptions#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/debug_exceptions.rb:31:in 'ActionDispatch::DebugExceptions#call'
+web-console (4.3.0) lib/web_console/middleware.rb:132:in 'WebConsole::Middleware#call_app'
+web-console (4.3.0) lib/web_console/middleware.rb:28:in 'block in WebConsole::Middleware#call'
+web-console (4.3.0) lib/web_console/middleware.rb:17:in 'Kernel#catch'
+web-console (4.3.0) lib/web_console/middleware.rb:17:in 'WebConsole::Middleware#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/show_exceptions.rb:32:in 'ActionDispatch::ShowExceptions#call'
+railties (8.1.4.1) lib/rails/rack/logger.rb:41:in 'Rails::Rack::Logger#call_app'
+railties (8.1.4.1) lib/rails/rack/logger.rb:29:in 'Rails::Rack::Logger#call'
+propshaft (1.3.2) lib/propshaft/quiet_assets.rb:11:in 'Propshaft::QuietAssets#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/remote_ip.rb:99:in 'ActionDispatch::RemoteIp#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/request_id.rb:34:in 'ActionDispatch::RequestId#call'
+rack (3.2.9) lib/rack/method_override.rb:28:in 'Rack::MethodOverride#call'
+rack (3.2.9) lib/rack/runtime.rb:24:in 'Rack::Runtime#call'
+activesupport (8.1.4.1) lib/active_support/cache/strategy/local_cache_middleware.rb:30:in 'ActiveSupport::Cache::Strategy::LocalCache::Middleware#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:61:in 'block in ActionDispatch::ServerTiming#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:26:in 'ActionDispatch::ServerTiming::Subscriber#collect_events'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:60:in 'ActionDispatch::ServerTiming#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+propshaft (1.3.2) lib/propshaft/server.rb:37:in 'Propshaft::Server#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/static.rb:27:in 'ActionDispatch::Static#call'
+rack (3.2.9) lib/rack/sendfile.rb:131:in 'Rack::Sendfile#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/host_authorization.rb:144:in 'ActionDispatch::HostAuthorization#call'
+railties (8.1.4.1) lib/rails/engine.rb:534:in 'Rails::Engine#call'
+puma (8.1.4) lib/puma/configuration.rb:313:in 'Puma::Configuration::ConfigMiddleware#call'
+puma (8.1.4) lib/puma/response.rb:82:in 'block in Puma::Response#handle_request'
+puma (8.1.4) lib/puma/thread_pool.rb:445:in 'Puma::ThreadPool#with_force_shutdown'
+puma (8.1.4) lib/puma/response.rb:81:in 'Puma::Response#handle_request'
+puma (8.1.4) lib/puma/server.rb:560:in 'Puma::Server#process_client'
+puma (8.1.4) lib/puma/server.rb:268:in 'block in Puma::Server#run'
+puma (8.1.4) lib/puma/thread_pool.rb:246:in 'block in Puma::ThreadPool#spawn_thread'
+Started GET "/" for ::1 at 2026-12-11 23:33:26 -0500
+Processing by PostsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering posts/index.html.erb within layouts/application
+  [1m[36mPost Load (3.4ms)[0m  [1m[34mSELECT "posts".* FROM "posts" /*action='index',application='PrivatePosts',controller='posts'*/[0m
+  ↳ app/views/posts/index.html.erb:9
+  Rendered posts/index.html.erb within layouts/application (Duration: 8.1ms | GC: 0.0ms)
+  [1m[36mUser Load (0.1ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" IS NULL LIMIT 1 /*action='index',application='PrivatePosts',controller='posts'*/[0m
+  ↳ app/controllers/application_controller.rb:8:in 'ApplicationController#current_user'
+  Rendered layout layouts/application.html.erb (Duration: 22.3ms | GC: 0.0ms)
+Completed 200 OK in 180ms (Views: 26.8ms | ActiveRecord: 3.5ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/login" for ::1 at 2026-12-11 23:33:27 -0500
+  
+ArgumentError (Reported error must be an Exception, got: #<SyntaxError:"C:/Users/HP/Desktop/Private_Posts/Private_Posts/Private_Posts/app/controllers/sessions_controller.rb:1: syntax errors found\n\e[1;31m> \e[m\e[2m1 | \e[mclass sessionsController < ApplicationController\r\n  \e[2m  | \e[m      \e[1;31m^~~~~~~~~~~~~~~~~~\e[m unexpected constant path after `class`; class/module name must be CONSTANT\n  \e[2m  | \e[m      \e[1;31m^~~~~~~~~~~~~~~~~~\e[m unexpected constant path after `class`; class/module name must be CONSTANT\n  \e[2m2 | \e[m  def new\r\n  \e[2m3 | \e[m  end\r\n">)
+Caused by: SyntaxError (C:/Users/HP/Desktop/Private_Posts/Private_Posts/Private_Posts/app/controllers/sessions_controller.rb:1: syntax errors found
+[1;31m> [m[2m1 | [mclass sessionsController < ApplicationController
+  [2m  | [m      [1;31m^~~~~~~~~~~~~~~~~~[m unexpected constant path after `class`; class/module name must be CONSTANT
+  [2m  | [m      [1;31m^~~~~~~~~~~~~~~~~~[m unexpected constant path after `class`; class/module name must be CONSTANT
+  [2m2 | [m  def new
+  [2m3 | [m  end
+)
+
+Information for: ArgumentError (Reported error must be an Exception, got: #<SyntaxError:"C:/Users/HP/Desktop/Private_Posts/Private_Posts/Private_Posts/app/controllers/sessions_controller.rb:1: syntax errors found\n\e[1;31m> \e[m\e[2m1 | \e[mclass sessionsController < ApplicationController\r\n  \e[2m  | \e[m      \e[1;31m^~~~~~~~~~~~~~~~~~\e[m unexpected constant path after `class`; class/module name must be CONSTANT\n  \e[2m  | \e[m      \e[1;31m^~~~~~~~~~~~~~~~~~\e[m unexpected constant path after `class`; class/module name must be CONSTANT\n  \e[2m2 | \e[m  def new\r\n  \e[2m3 | \e[m  end\r\n">):
+  
+activesupport (8.1.4.1) lib/active_support/error_reporter.rb:235:in 'ActiveSupport::ErrorReporter#report'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/executor.rb:36:in 'ActionDispatch::Executor#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/actionable_exceptions.rb:18:in 'ActionDispatch::ActionableExceptions#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/debug_exceptions.rb:31:in 'ActionDispatch::DebugExceptions#call'
+web-console (4.3.0) lib/web_console/middleware.rb:132:in 'WebConsole::Middleware#call_app'
+web-console (4.3.0) lib/web_console/middleware.rb:28:in 'block in WebConsole::Middleware#call'
+web-console (4.3.0) lib/web_console/middleware.rb:17:in 'Kernel#catch'
+web-console (4.3.0) lib/web_console/middleware.rb:17:in 'WebConsole::Middleware#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/show_exceptions.rb:32:in 'ActionDispatch::ShowExceptions#call'
+railties (8.1.4.1) lib/rails/rack/logger.rb:41:in 'Rails::Rack::Logger#call_app'
+railties (8.1.4.1) lib/rails/rack/logger.rb:29:in 'Rails::Rack::Logger#call'
+propshaft (1.3.2) lib/propshaft/quiet_assets.rb:11:in 'Propshaft::QuietAssets#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/remote_ip.rb:99:in 'ActionDispatch::RemoteIp#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/request_id.rb:34:in 'ActionDispatch::RequestId#call'
+rack (3.2.9) lib/rack/method_override.rb:28:in 'Rack::MethodOverride#call'
+rack (3.2.9) lib/rack/runtime.rb:24:in 'Rack::Runtime#call'
+activesupport (8.1.4.1) lib/active_support/cache/strategy/local_cache_middleware.rb:30:in 'ActiveSupport::Cache::Strategy::LocalCache::Middleware#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:61:in 'block in ActionDispatch::ServerTiming#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:26:in 'ActionDispatch::ServerTiming::Subscriber#collect_events'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:60:in 'ActionDispatch::ServerTiming#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+propshaft (1.3.2) lib/propshaft/server.rb:37:in 'Propshaft::Server#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/static.rb:27:in 'ActionDispatch::Static#call'
+rack (3.2.9) lib/rack/sendfile.rb:131:in 'Rack::Sendfile#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/host_authorization.rb:144:in 'ActionDispatch::HostAuthorization#call'
+railties (8.1.4.1) lib/rails/engine.rb:534:in 'Rails::Engine#call'
+puma (8.1.4) lib/puma/configuration.rb:313:in 'Puma::Configuration::ConfigMiddleware#call'
+puma (8.1.4) lib/puma/response.rb:82:in 'block in Puma::Response#handle_request'
+puma (8.1.4) lib/puma/thread_pool.rb:445:in 'Puma::ThreadPool#with_force_shutdown'
+puma (8.1.4) lib/puma/response.rb:81:in 'Puma::Response#handle_request'
+puma (8.1.4) lib/puma/server.rb:560:in 'Puma::Server#process_client'
+puma (8.1.4) lib/puma/server.rb:268:in 'block in Puma::Server#run'
+puma (8.1.4) lib/puma/thread_pool.rb:246:in 'block in Puma::ThreadPool#spawn_thread'
+
+Information for cause: SyntaxError (C:/Users/HP/Desktop/Private_Posts/Private_Posts/Private_Posts/app/controllers/sessions_controller.rb:1: syntax errors found
+[1;31m> [m[2m1 | [mclass sessionsController < ApplicationController
+  [2m  | [m      [1;31m^~~~~~~~~~~~~~~~~~[m unexpected constant path after `class`; class/module name must be CONSTANT
+  [2m  | [m      [1;31m^~~~~~~~~~~~~~~~~~[m unexpected constant path after `class`; class/module name must be CONSTANT
+  [2m2 | [m  def new
+  [2m3 | [m  end
+):
+  
+app/controllers/sessions_controller.rb:1: syntax errors found
+Started GET "/login" for ::1 at 2026-12-12 00:14:46 -0500
+Processing by SessionsController#new as HTML
+Completed 406 Not Acceptable in 12ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+  
+ActionController::MissingExactTemplate (SessionsController#new is missing a template for request formats: text/html):
+  
+actionpack (8.1.4.1) lib/action_controller/metal/implicit_render.rb:49:in 'ActionController::ImplicitRender#default_render'
+actionpack (8.1.4.1) lib/action_controller/metal/basic_implicit_render.rb:9:in 'ActionController::BasicImplicitRender#send_action'
+actionpack (8.1.4.1) lib/abstract_controller/base.rb:221:in 'AbstractController::Base#process_action'
+actionpack (8.1.4.1) lib/action_controller/metal/rendering.rb:199:in 'ActionController::Rendering#process_action'
+actionpack (8.1.4.1) lib/abstract_controller/callbacks.rb:267:in 'block in AbstractController::Callbacks#process_action'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:121:in 'block in ActiveSupport::Callbacks#run_callbacks'
+turbo-rails (2.0.23) lib/turbo-rails.rb:24:in 'Turbo.with_request_id'
+turbo-rails (2.0.23) app/controllers/concerns/turbo/request_id_tracking.rb:10:in 'Turbo::RequestIdTracking#turbo_tracking_request_id'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:130:in 'block in ActiveSupport::Callbacks#run_callbacks'
+actiontext (8.1.4.1) lib/action_text/rendering.rb:24:in 'ActionText::Rendering::ClassMethods#with_renderer'
+actiontext (8.1.4.1) lib/action_text/engine.rb:72:in 'block (4 levels) in <class:Engine>'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:130:in 'BasicObject#instance_exec'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:130:in 'block in ActiveSupport::Callbacks#run_callbacks'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:141:in 'ActiveSupport::Callbacks#run_callbacks'
+actionpack (8.1.4.1) lib/abstract_controller/callbacks.rb:266:in 'AbstractController::Callbacks#process_action'
+actionpack (8.1.4.1) lib/action_controller/metal/rescue.rb:36:in 'ActionController::Rescue#process_action'
+actionpack (8.1.4.1) lib/action_controller/metal/instrumentation.rb:76:in 'block in ActionController::Instrumentation#process_action'
+activesupport (8.1.4.1) lib/active_support/notifications.rb:210:in 'block in ActiveSupport::Notifications.instrument'
+activesupport (8.1.4.1) lib/active_support/notifications/instrumenter.rb:58:in 'ActiveSupport::Notifications::Instrumenter#instrument'
+activesupport (8.1.4.1) lib/active_support/notifications.rb:210:in 'ActiveSupport::Notifications.instrument'
+actionpack (8.1.4.1) lib/action_controller/metal/instrumentation.rb:75:in 'ActionController::Instrumentation#process_action'
+actionpack (8.1.4.1) lib/action_controller/metal/params_wrapper.rb:259:in 'ActionController::ParamsWrapper#process_action'
+activerecord (8.1.4.1) lib/active_record/railties/controller_runtime.rb:39:in 'ActiveRecord::Railties::ControllerRuntime#process_action'
+actionpack (8.1.4.1) lib/abstract_controller/base.rb:154:in 'AbstractController::Base#process'
+actionview (8.1.4.1) lib/action_view/rendering.rb:40:in 'ActionView::Rendering#process'
+actionpack (8.1.4.1) lib/action_controller/metal.rb:252:in 'ActionController::Metal#dispatch'
+actionpack (8.1.4.1) lib/action_controller/metal.rb:335:in 'ActionController::Metal.dispatch'
+actionpack (8.1.4.1) lib/action_dispatch/routing/route_set.rb:65:in 'ActionDispatch::Routing::RouteSet::Dispatcher#dispatch'
+actionpack (8.1.4.1) lib/action_dispatch/routing/route_set.rb:50:in 'ActionDispatch::Routing::RouteSet::Dispatcher#serve'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:35:in 'block in ActionDispatch::Journey::Router#serve'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:86:in 'block in ActionDispatch::Journey::Router#recognize'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:66:in 'Array#each'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:66:in 'ActionDispatch::Journey::Router#recognize'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:31:in 'ActionDispatch::Journey::Router#serve'
+actionpack (8.1.4.1) lib/action_dispatch/routing/route_set.rb:906:in 'ActionDispatch::Routing::RouteSet#call'
+railties (8.1.4.1) lib/rails/engine/lazy_route_set.rb:93:in 'Rails::Engine::LazyRouteSet#call'
+rack (3.2.9) lib/rack/tempfile_reaper.rb:20:in 'Rack::TempfileReaper#call'
+rack (3.2.9) lib/rack/etag.rb:29:in 'Rack::ETag#call'
+rack (3.2.9) lib/rack/conditional_get.rb:31:in 'Rack::ConditionalGet#call'
+rack (3.2.9) lib/rack/head.rb:15:in 'Rack::Head#call'
+actionpack (8.1.4.1) lib/action_dispatch/http/content_security_policy.rb:38:in 'ActionDispatch::ContentSecurityPolicy::Middleware#call'
+rack-session (2.1.2) lib/rack/session/abstract/id.rb:274:in 'Rack::Session::Abstract::Persisted#context'
+rack-session (2.1.2) lib/rack/session/abstract/id.rb:268:in 'Rack::Session::Abstract::Persisted#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/cookies.rb:723:in 'ActionDispatch::Cookies#call'
+activerecord (8.1.4.1) lib/active_record/migration.rb:671:in 'ActiveRecord::Migration::CheckPending#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/callbacks.rb:31:in 'block in ActionDispatch::Callbacks#call'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:101:in 'ActiveSupport::Callbacks#run_callbacks'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/callbacks.rb:30:in 'ActionDispatch::Callbacks#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/actionable_exceptions.rb:18:in 'ActionDispatch::ActionableExceptions#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/debug_exceptions.rb:31:in 'ActionDispatch::DebugExceptions#call'
+web-console (4.3.0) lib/web_console/middleware.rb:132:in 'WebConsole::Middleware#call_app'
+web-console (4.3.0) lib/web_console/middleware.rb:28:in 'block in WebConsole::Middleware#call'
+web-console (4.3.0) lib/web_console/middleware.rb:17:in 'Kernel#catch'
+web-console (4.3.0) lib/web_console/middleware.rb:17:in 'WebConsole::Middleware#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/show_exceptions.rb:32:in 'ActionDispatch::ShowExceptions#call'
+railties (8.1.4.1) lib/rails/rack/logger.rb:41:in 'Rails::Rack::Logger#call_app'
+railties (8.1.4.1) lib/rails/rack/logger.rb:29:in 'Rails::Rack::Logger#call'
+propshaft (1.3.2) lib/propshaft/quiet_assets.rb:11:in 'Propshaft::QuietAssets#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/remote_ip.rb:99:in 'ActionDispatch::RemoteIp#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/request_id.rb:34:in 'ActionDispatch::RequestId#call'
+rack (3.2.9) lib/rack/method_override.rb:28:in 'Rack::MethodOverride#call'
+rack (3.2.9) lib/rack/runtime.rb:24:in 'Rack::Runtime#call'
+activesupport (8.1.4.1) lib/active_support/cache/strategy/local_cache_middleware.rb:30:in 'ActiveSupport::Cache::Strategy::LocalCache::Middleware#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:61:in 'block in ActionDispatch::ServerTiming#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:26:in 'ActionDispatch::ServerTiming::Subscriber#collect_events'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:60:in 'ActionDispatch::ServerTiming#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+propshaft (1.3.2) lib/propshaft/server.rb:37:in 'Propshaft::Server#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/static.rb:27:in 'ActionDispatch::Static#call'
+rack (3.2.9) lib/rack/sendfile.rb:131:in 'Rack::Sendfile#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/host_authorization.rb:144:in 'ActionDispatch::HostAuthorization#call'
+railties (8.1.4.1) lib/rails/engine.rb:534:in 'Rails::Engine#call'
+puma (8.1.4) lib/puma/configuration.rb:313:in 'Puma::Configuration::ConfigMiddleware#call'
+puma (8.1.4) lib/puma/response.rb:82:in 'block in Puma::Response#handle_request'
+puma (8.1.4) lib/puma/thread_pool.rb:445:in 'Puma::ThreadPool#with_force_shutdown'
+puma (8.1.4) lib/puma/response.rb:81:in 'Puma::Response#handle_request'
+puma (8.1.4) lib/puma/server.rb:560:in 'Puma::Server#process_client'
+puma (8.1.4) lib/puma/server.rb:268:in 'block in Puma::Server#run'
+puma (8.1.4) lib/puma/thread_pool.rb:246:in 'block in Puma::ThreadPool#spawn_thread'
+Started GET "/login" for ::1 at 2026-12-12 00:15:27 -0500
+  
+AbstractController::ActionNotFound (The action 'new' could not be found for SessionsController):
+  
+actionpack (8.1.4.1) lib/abstract_controller/base.rb:149:in 'AbstractController::Base#process'
+actionview (8.1.4.1) lib/action_view/rendering.rb:40:in 'ActionView::Rendering#process'
+actionpack (8.1.4.1) lib/action_controller/metal.rb:252:in 'ActionController::Metal#dispatch'
+actionpack (8.1.4.1) lib/action_controller/metal.rb:335:in 'ActionController::Metal.dispatch'
+actionpack (8.1.4.1) lib/action_dispatch/routing/route_set.rb:65:in 'ActionDispatch::Routing::RouteSet::Dispatcher#dispatch'
+actionpack (8.1.4.1) lib/action_dispatch/routing/route_set.rb:50:in 'ActionDispatch::Routing::RouteSet::Dispatcher#serve'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:35:in 'block in ActionDispatch::Journey::Router#serve'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:86:in 'block in ActionDispatch::Journey::Router#recognize'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:66:in 'Array#each'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:66:in 'ActionDispatch::Journey::Router#recognize'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:31:in 'ActionDispatch::Journey::Router#serve'
+actionpack (8.1.4.1) lib/action_dispatch/routing/route_set.rb:906:in 'ActionDispatch::Routing::RouteSet#call'
+railties (8.1.4.1) lib/rails/engine/lazy_route_set.rb:93:in 'Rails::Engine::LazyRouteSet#call'
+rack (3.2.9) lib/rack/tempfile_reaper.rb:20:in 'Rack::TempfileReaper#call'
+rack (3.2.9) lib/rack/etag.rb:29:in 'Rack::ETag#call'
+rack (3.2.9) lib/rack/conditional_get.rb:31:in 'Rack::ConditionalGet#call'
+rack (3.2.9) lib/rack/head.rb:15:in 'Rack::Head#call'
+actionpack (8.1.4.1) lib/action_dispatch/http/content_security_policy.rb:38:in 'ActionDispatch::ContentSecurityPolicy::Middleware#call'
+rack-session (2.1.2) lib/rack/session/abstract/id.rb:274:in 'Rack::Session::Abstract::Persisted#context'
+rack-session (2.1.2) lib/rack/session/abstract/id.rb:268:in 'Rack::Session::Abstract::Persisted#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/cookies.rb:723:in 'ActionDispatch::Cookies#call'
+activerecord (8.1.4.1) lib/active_record/migration.rb:671:in 'ActiveRecord::Migration::CheckPending#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/callbacks.rb:31:in 'block in ActionDispatch::Callbacks#call'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:101:in 'ActiveSupport::Callbacks#run_callbacks'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/callbacks.rb:30:in 'ActionDispatch::Callbacks#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/actionable_exceptions.rb:18:in 'ActionDispatch::ActionableExceptions#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/debug_exceptions.rb:31:in 'ActionDispatch::DebugExceptions#call'
+web-console (4.3.0) lib/web_console/middleware.rb:132:in 'WebConsole::Middleware#call_app'
+web-console (4.3.0) lib/web_console/middleware.rb:28:in 'block in WebConsole::Middleware#call'
+web-console (4.3.0) lib/web_console/middleware.rb:17:in 'Kernel#catch'
+web-console (4.3.0) lib/web_console/middleware.rb:17:in 'WebConsole::Middleware#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/show_exceptions.rb:32:in 'ActionDispatch::ShowExceptions#call'
+railties (8.1.4.1) lib/rails/rack/logger.rb:41:in 'Rails::Rack::Logger#call_app'
+railties (8.1.4.1) lib/rails/rack/logger.rb:29:in 'Rails::Rack::Logger#call'
+propshaft (1.3.2) lib/propshaft/quiet_assets.rb:11:in 'Propshaft::QuietAssets#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/remote_ip.rb:99:in 'ActionDispatch::RemoteIp#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/request_id.rb:34:in 'ActionDispatch::RequestId#call'
+rack (3.2.9) lib/rack/method_override.rb:28:in 'Rack::MethodOverride#call'
+rack (3.2.9) lib/rack/runtime.rb:24:in 'Rack::Runtime#call'
+activesupport (8.1.4.1) lib/active_support/cache/strategy/local_cache_middleware.rb:30:in 'ActiveSupport::Cache::Strategy::LocalCache::Middleware#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:61:in 'block in ActionDispatch::ServerTiming#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:26:in 'ActionDispatch::ServerTiming::Subscriber#collect_events'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:60:in 'ActionDispatch::ServerTiming#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+propshaft (1.3.2) lib/propshaft/server.rb:37:in 'Propshaft::Server#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/static.rb:27:in 'ActionDispatch::Static#call'
+rack (3.2.9) lib/rack/sendfile.rb:131:in 'Rack::Sendfile#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/host_authorization.rb:144:in 'ActionDispatch::HostAuthorization#call'
+railties (8.1.4.1) lib/rails/engine.rb:534:in 'Rails::Engine#call'
+puma (8.1.4) lib/puma/configuration.rb:313:in 'Puma::Configuration::ConfigMiddleware#call'
+puma (8.1.4) lib/puma/response.rb:82:in 'block in Puma::Response#handle_request'
+puma (8.1.4) lib/puma/thread_pool.rb:445:in 'Puma::ThreadPool#with_force_shutdown'
+puma (8.1.4) lib/puma/response.rb:81:in 'Puma::Response#handle_request'
+puma (8.1.4) lib/puma/server.rb:560:in 'Puma::Server#process_client'
+puma (8.1.4) lib/puma/server.rb:268:in 'block in Puma::Server#run'
+puma (8.1.4) lib/puma/thread_pool.rb:246:in 'block in Puma::ThreadPool#spawn_thread'
+Started GET "/login" for ::1 at 2026-12-12 00:15:38 -0500
+Processing by SessionsController#new as HTML
+Completed 406 Not Acceptable in 10ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+  
+ActionController::MissingExactTemplate (SessionsController#new is missing a template for request formats: text/html):
+  
+actionpack (8.1.4.1) lib/action_controller/metal/implicit_render.rb:49:in 'ActionController::ImplicitRender#default_render'
+actionpack (8.1.4.1) lib/action_controller/metal/basic_implicit_render.rb:9:in 'ActionController::BasicImplicitRender#send_action'
+actionpack (8.1.4.1) lib/abstract_controller/base.rb:221:in 'AbstractController::Base#process_action'
+actionpack (8.1.4.1) lib/action_controller/metal/rendering.rb:199:in 'ActionController::Rendering#process_action'
+actionpack (8.1.4.1) lib/abstract_controller/callbacks.rb:267:in 'block in AbstractController::Callbacks#process_action'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:121:in 'block in ActiveSupport::Callbacks#run_callbacks'
+turbo-rails (2.0.23) lib/turbo-rails.rb:24:in 'Turbo.with_request_id'
+turbo-rails (2.0.23) app/controllers/concerns/turbo/request_id_tracking.rb:10:in 'Turbo::RequestIdTracking#turbo_tracking_request_id'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:130:in 'block in ActiveSupport::Callbacks#run_callbacks'
+actiontext (8.1.4.1) lib/action_text/rendering.rb:24:in 'ActionText::Rendering::ClassMethods#with_renderer'
+actiontext (8.1.4.1) lib/action_text/engine.rb:72:in 'block (4 levels) in <class:Engine>'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:130:in 'BasicObject#instance_exec'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:130:in 'block in ActiveSupport::Callbacks#run_callbacks'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:141:in 'ActiveSupport::Callbacks#run_callbacks'
+actionpack (8.1.4.1) lib/abstract_controller/callbacks.rb:266:in 'AbstractController::Callbacks#process_action'
+actionpack (8.1.4.1) lib/action_controller/metal/rescue.rb:36:in 'ActionController::Rescue#process_action'
+actionpack (8.1.4.1) lib/action_controller/metal/instrumentation.rb:76:in 'block in ActionController::Instrumentation#process_action'
+activesupport (8.1.4.1) lib/active_support/notifications.rb:210:in 'block in ActiveSupport::Notifications.instrument'
+activesupport (8.1.4.1) lib/active_support/notifications/instrumenter.rb:58:in 'ActiveSupport::Notifications::Instrumenter#instrument'
+activesupport (8.1.4.1) lib/active_support/notifications.rb:210:in 'ActiveSupport::Notifications.instrument'
+actionpack (8.1.4.1) lib/action_controller/metal/instrumentation.rb:75:in 'ActionController::Instrumentation#process_action'
+actionpack (8.1.4.1) lib/action_controller/metal/params_wrapper.rb:259:in 'ActionController::ParamsWrapper#process_action'
+activerecord (8.1.4.1) lib/active_record/railties/controller_runtime.rb:39:in 'ActiveRecord::Railties::ControllerRuntime#process_action'
+actionpack (8.1.4.1) lib/abstract_controller/base.rb:154:in 'AbstractController::Base#process'
+actionview (8.1.4.1) lib/action_view/rendering.rb:40:in 'ActionView::Rendering#process'
+actionpack (8.1.4.1) lib/action_controller/metal.rb:252:in 'ActionController::Metal#dispatch'
+actionpack (8.1.4.1) lib/action_controller/metal.rb:335:in 'ActionController::Metal.dispatch'
+actionpack (8.1.4.1) lib/action_dispatch/routing/route_set.rb:65:in 'ActionDispatch::Routing::RouteSet::Dispatcher#dispatch'
+actionpack (8.1.4.1) lib/action_dispatch/routing/route_set.rb:50:in 'ActionDispatch::Routing::RouteSet::Dispatcher#serve'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:35:in 'block in ActionDispatch::Journey::Router#serve'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:86:in 'block in ActionDispatch::Journey::Router#recognize'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:66:in 'Array#each'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:66:in 'ActionDispatch::Journey::Router#recognize'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:31:in 'ActionDispatch::Journey::Router#serve'
+actionpack (8.1.4.1) lib/action_dispatch/routing/route_set.rb:906:in 'ActionDispatch::Routing::RouteSet#call'
+railties (8.1.4.1) lib/rails/engine/lazy_route_set.rb:93:in 'Rails::Engine::LazyRouteSet#call'
+rack (3.2.9) lib/rack/tempfile_reaper.rb:20:in 'Rack::TempfileReaper#call'
+rack (3.2.9) lib/rack/etag.rb:29:in 'Rack::ETag#call'
+rack (3.2.9) lib/rack/conditional_get.rb:31:in 'Rack::ConditionalGet#call'
+rack (3.2.9) lib/rack/head.rb:15:in 'Rack::Head#call'
+actionpack (8.1.4.1) lib/action_dispatch/http/content_security_policy.rb:38:in 'ActionDispatch::ContentSecurityPolicy::Middleware#call'
+rack-session (2.1.2) lib/rack/session/abstract/id.rb:274:in 'Rack::Session::Abstract::Persisted#context'
+rack-session (2.1.2) lib/rack/session/abstract/id.rb:268:in 'Rack::Session::Abstract::Persisted#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/cookies.rb:723:in 'ActionDispatch::Cookies#call'
+activerecord (8.1.4.1) lib/active_record/migration.rb:671:in 'ActiveRecord::Migration::CheckPending#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/callbacks.rb:31:in 'block in ActionDispatch::Callbacks#call'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:101:in 'ActiveSupport::Callbacks#run_callbacks'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/callbacks.rb:30:in 'ActionDispatch::Callbacks#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/actionable_exceptions.rb:18:in 'ActionDispatch::ActionableExceptions#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/debug_exceptions.rb:31:in 'ActionDispatch::DebugExceptions#call'
+web-console (4.3.0) lib/web_console/middleware.rb:132:in 'WebConsole::Middleware#call_app'
+web-console (4.3.0) lib/web_console/middleware.rb:28:in 'block in WebConsole::Middleware#call'
+web-console (4.3.0) lib/web_console/middleware.rb:17:in 'Kernel#catch'
+web-console (4.3.0) lib/web_console/middleware.rb:17:in 'WebConsole::Middleware#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/show_exceptions.rb:32:in 'ActionDispatch::ShowExceptions#call'
+railties (8.1.4.1) lib/rails/rack/logger.rb:41:in 'Rails::Rack::Logger#call_app'
+railties (8.1.4.1) lib/rails/rack/logger.rb:29:in 'Rails::Rack::Logger#call'
+propshaft (1.3.2) lib/propshaft/quiet_assets.rb:11:in 'Propshaft::QuietAssets#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/remote_ip.rb:99:in 'ActionDispatch::RemoteIp#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/request_id.rb:34:in 'ActionDispatch::RequestId#call'
+rack (3.2.9) lib/rack/method_override.rb:28:in 'Rack::MethodOverride#call'
+rack (3.2.9) lib/rack/runtime.rb:24:in 'Rack::Runtime#call'
+activesupport (8.1.4.1) lib/active_support/cache/strategy/local_cache_middleware.rb:30:in 'ActiveSupport::Cache::Strategy::LocalCache::Middleware#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:61:in 'block in ActionDispatch::ServerTiming#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:26:in 'ActionDispatch::ServerTiming::Subscriber#collect_events'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:60:in 'ActionDispatch::ServerTiming#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+propshaft (1.3.2) lib/propshaft/server.rb:37:in 'Propshaft::Server#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/static.rb:27:in 'ActionDispatch::Static#call'
+rack (3.2.9) lib/rack/sendfile.rb:131:in 'Rack::Sendfile#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/host_authorization.rb:144:in 'ActionDispatch::HostAuthorization#call'
+railties (8.1.4.1) lib/rails/engine.rb:534:in 'Rails::Engine#call'
+puma (8.1.4) lib/puma/configuration.rb:313:in 'Puma::Configuration::ConfigMiddleware#call'
+puma (8.1.4) lib/puma/response.rb:82:in 'block in Puma::Response#handle_request'
+puma (8.1.4) lib/puma/thread_pool.rb:445:in 'Puma::ThreadPool#with_force_shutdown'
+puma (8.1.4) lib/puma/response.rb:81:in 'Puma::Response#handle_request'
+puma (8.1.4) lib/puma/server.rb:560:in 'Puma::Server#process_client'
+puma (8.1.4) lib/puma/server.rb:268:in 'block in Puma::Server#run'
+puma (8.1.4) lib/puma/thread_pool.rb:246:in 'block in Puma::ThreadPool#spawn_thread'
+Started GET "/Private_Posts" for ::1 at 2026-12-12 00:15:42 -0500
+  
+ActionController::RoutingError (No route matches [GET] "/Private_Posts"):
+  
+Started GET "/Private_Posts" for ::1 at 2026-12-12 00:15:44 -0500
+  
+ActionController::RoutingError (No route matches [GET] "/Private_Posts"):
+  
+Started GET "/login" for ::1 at 2026-12-12 00:15:46 -0500
+Processing by SessionsController#new as HTML
+Completed 406 Not Acceptable in 6ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+  
+ActionController::MissingExactTemplate (SessionsController#new is missing a template for request formats: text/html):
+  
+actionpack (8.1.4.1) lib/action_controller/metal/implicit_render.rb:49:in 'ActionController::ImplicitRender#default_render'
+actionpack (8.1.4.1) lib/action_controller/metal/basic_implicit_render.rb:9:in 'ActionController::BasicImplicitRender#send_action'
+actionpack (8.1.4.1) lib/abstract_controller/base.rb:221:in 'AbstractController::Base#process_action'
+actionpack (8.1.4.1) lib/action_controller/metal/rendering.rb:199:in 'ActionController::Rendering#process_action'
+actionpack (8.1.4.1) lib/abstract_controller/callbacks.rb:267:in 'block in AbstractController::Callbacks#process_action'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:121:in 'block in ActiveSupport::Callbacks#run_callbacks'
+turbo-rails (2.0.23) lib/turbo-rails.rb:24:in 'Turbo.with_request_id'
+turbo-rails (2.0.23) app/controllers/concerns/turbo/request_id_tracking.rb:10:in 'Turbo::RequestIdTracking#turbo_tracking_request_id'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:130:in 'block in ActiveSupport::Callbacks#run_callbacks'
+actiontext (8.1.4.1) lib/action_text/rendering.rb:24:in 'ActionText::Rendering::ClassMethods#with_renderer'
+actiontext (8.1.4.1) lib/action_text/engine.rb:72:in 'block (4 levels) in <class:Engine>'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:130:in 'BasicObject#instance_exec'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:130:in 'block in ActiveSupport::Callbacks#run_callbacks'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:141:in 'ActiveSupport::Callbacks#run_callbacks'
+actionpack (8.1.4.1) lib/abstract_controller/callbacks.rb:266:in 'AbstractController::Callbacks#process_action'
+actionpack (8.1.4.1) lib/action_controller/metal/rescue.rb:36:in 'ActionController::Rescue#process_action'
+actionpack (8.1.4.1) lib/action_controller/metal/instrumentation.rb:76:in 'block in ActionController::Instrumentation#process_action'
+activesupport (8.1.4.1) lib/active_support/notifications.rb:210:in 'block in ActiveSupport::Notifications.instrument'
+activesupport (8.1.4.1) lib/active_support/notifications/instrumenter.rb:58:in 'ActiveSupport::Notifications::Instrumenter#instrument'
+activesupport (8.1.4.1) lib/active_support/notifications.rb:210:in 'ActiveSupport::Notifications.instrument'
+actionpack (8.1.4.1) lib/action_controller/metal/instrumentation.rb:75:in 'ActionController::Instrumentation#process_action'
+actionpack (8.1.4.1) lib/action_controller/metal/params_wrapper.rb:259:in 'ActionController::ParamsWrapper#process_action'
+activerecord (8.1.4.1) lib/active_record/railties/controller_runtime.rb:39:in 'ActiveRecord::Railties::ControllerRuntime#process_action'
+actionpack (8.1.4.1) lib/abstract_controller/base.rb:154:in 'AbstractController::Base#process'
+actionview (8.1.4.1) lib/action_view/rendering.rb:40:in 'ActionView::Rendering#process'
+actionpack (8.1.4.1) lib/action_controller/metal.rb:252:in 'ActionController::Metal#dispatch'
+actionpack (8.1.4.1) lib/action_controller/metal.rb:335:in 'ActionController::Metal.dispatch'
+actionpack (8.1.4.1) lib/action_dispatch/routing/route_set.rb:65:in 'ActionDispatch::Routing::RouteSet::Dispatcher#dispatch'
+actionpack (8.1.4.1) lib/action_dispatch/routing/route_set.rb:50:in 'ActionDispatch::Routing::RouteSet::Dispatcher#serve'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:35:in 'block in ActionDispatch::Journey::Router#serve'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:86:in 'block in ActionDispatch::Journey::Router#recognize'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:66:in 'Array#each'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:66:in 'ActionDispatch::Journey::Router#recognize'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:31:in 'ActionDispatch::Journey::Router#serve'
+actionpack (8.1.4.1) lib/action_dispatch/routing/route_set.rb:906:in 'ActionDispatch::Routing::RouteSet#call'
+railties (8.1.4.1) lib/rails/engine/lazy_route_set.rb:93:in 'Rails::Engine::LazyRouteSet#call'
+rack (3.2.9) lib/rack/tempfile_reaper.rb:20:in 'Rack::TempfileReaper#call'
+rack (3.2.9) lib/rack/etag.rb:29:in 'Rack::ETag#call'
+rack (3.2.9) lib/rack/conditional_get.rb:31:in 'Rack::ConditionalGet#call'
+rack (3.2.9) lib/rack/head.rb:15:in 'Rack::Head#call'
+actionpack (8.1.4.1) lib/action_dispatch/http/content_security_policy.rb:38:in 'ActionDispatch::ContentSecurityPolicy::Middleware#call'
+rack-session (2.1.2) lib/rack/session/abstract/id.rb:274:in 'Rack::Session::Abstract::Persisted#context'
+rack-session (2.1.2) lib/rack/session/abstract/id.rb:268:in 'Rack::Session::Abstract::Persisted#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/cookies.rb:723:in 'ActionDispatch::Cookies#call'
+activerecord (8.1.4.1) lib/active_record/migration.rb:671:in 'ActiveRecord::Migration::CheckPending#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/callbacks.rb:31:in 'block in ActionDispatch::Callbacks#call'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:101:in 'ActiveSupport::Callbacks#run_callbacks'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/callbacks.rb:30:in 'ActionDispatch::Callbacks#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/actionable_exceptions.rb:18:in 'ActionDispatch::ActionableExceptions#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/debug_exceptions.rb:31:in 'ActionDispatch::DebugExceptions#call'
+web-console (4.3.0) lib/web_console/middleware.rb:132:in 'WebConsole::Middleware#call_app'
+web-console (4.3.0) lib/web_console/middleware.rb:28:in 'block in WebConsole::Middleware#call'
+web-console (4.3.0) lib/web_console/middleware.rb:17:in 'Kernel#catch'
+web-console (4.3.0) lib/web_console/middleware.rb:17:in 'WebConsole::Middleware#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/show_exceptions.rb:32:in 'ActionDispatch::ShowExceptions#call'
+railties (8.1.4.1) lib/rails/rack/logger.rb:41:in 'Rails::Rack::Logger#call_app'
+railties (8.1.4.1) lib/rails/rack/logger.rb:29:in 'Rails::Rack::Logger#call'
+propshaft (1.3.2) lib/propshaft/quiet_assets.rb:11:in 'Propshaft::QuietAssets#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/remote_ip.rb:99:in 'ActionDispatch::RemoteIp#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/request_id.rb:34:in 'ActionDispatch::RequestId#call'
+rack (3.2.9) lib/rack/method_override.rb:28:in 'Rack::MethodOverride#call'
+rack (3.2.9) lib/rack/runtime.rb:24:in 'Rack::Runtime#call'
+activesupport (8.1.4.1) lib/active_support/cache/strategy/local_cache_middleware.rb:30:in 'ActiveSupport::Cache::Strategy::LocalCache::Middleware#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:61:in 'block in ActionDispatch::ServerTiming#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:26:in 'ActionDispatch::ServerTiming::Subscriber#collect_events'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:60:in 'ActionDispatch::ServerTiming#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+propshaft (1.3.2) lib/propshaft/server.rb:37:in 'Propshaft::Server#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/static.rb:27:in 'ActionDispatch::Static#call'
+rack (3.2.9) lib/rack/sendfile.rb:131:in 'Rack::Sendfile#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/host_authorization.rb:144:in 'ActionDispatch::HostAuthorization#call'
+railties (8.1.4.1) lib/rails/engine.rb:534:in 'Rails::Engine#call'
+puma (8.1.4) lib/puma/configuration.rb:313:in 'Puma::Configuration::ConfigMiddleware#call'
+puma (8.1.4) lib/puma/response.rb:82:in 'block in Puma::Response#handle_request'
+puma (8.1.4) lib/puma/thread_pool.rb:445:in 'Puma::ThreadPool#with_force_shutdown'
+puma (8.1.4) lib/puma/response.rb:81:in 'Puma::Response#handle_request'
+puma (8.1.4) lib/puma/server.rb:560:in 'Puma::Server#process_client'
+puma (8.1.4) lib/puma/server.rb:268:in 'block in Puma::Server#run'
+puma (8.1.4) lib/puma/thread_pool.rb:246:in 'block in Puma::ThreadPool#spawn_thread'
+Started GET "/posts/new" for ::1 at 2026-12-12 00:15:48 -0500
+Processing by PostsController#new as HTML
+  [1m[36mUser Load (1.6ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" IS NULL LIMIT 1 /*action='new',application='PrivatePosts',controller='posts'*/[0m
+  ↳ app/controllers/application_controller.rb:8:in 'ApplicationController#current_user'
+Redirected to http://localhost:3000/login
+↳ app/controllers/posts_controller.rb:64:in 'PostsController#require_login'
+Filter chain halted as :require_login rendered or redirected
+Completed 302 Found in 18ms (ActiveRecord: 1.6ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/login" for ::1 at 2026-12-12 00:15:48 -0500
+Processing by SessionsController#new as HTML
+Completed 406 Not Acceptable in 6ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+  
+ActionController::MissingExactTemplate (SessionsController#new is missing a template for request formats: text/html):
+  
+actionpack (8.1.4.1) lib/action_controller/metal/implicit_render.rb:49:in 'ActionController::ImplicitRender#default_render'
+actionpack (8.1.4.1) lib/action_controller/metal/basic_implicit_render.rb:9:in 'ActionController::BasicImplicitRender#send_action'
+actionpack (8.1.4.1) lib/abstract_controller/base.rb:221:in 'AbstractController::Base#process_action'
+actionpack (8.1.4.1) lib/action_controller/metal/rendering.rb:199:in 'ActionController::Rendering#process_action'
+actionpack (8.1.4.1) lib/abstract_controller/callbacks.rb:267:in 'block in AbstractController::Callbacks#process_action'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:121:in 'block in ActiveSupport::Callbacks#run_callbacks'
+turbo-rails (2.0.23) lib/turbo-rails.rb:24:in 'Turbo.with_request_id'
+turbo-rails (2.0.23) app/controllers/concerns/turbo/request_id_tracking.rb:10:in 'Turbo::RequestIdTracking#turbo_tracking_request_id'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:130:in 'block in ActiveSupport::Callbacks#run_callbacks'
+actiontext (8.1.4.1) lib/action_text/rendering.rb:24:in 'ActionText::Rendering::ClassMethods#with_renderer'
+actiontext (8.1.4.1) lib/action_text/engine.rb:72:in 'block (4 levels) in <class:Engine>'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:130:in 'BasicObject#instance_exec'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:130:in 'block in ActiveSupport::Callbacks#run_callbacks'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:141:in 'ActiveSupport::Callbacks#run_callbacks'
+actionpack (8.1.4.1) lib/abstract_controller/callbacks.rb:266:in 'AbstractController::Callbacks#process_action'
+actionpack (8.1.4.1) lib/action_controller/metal/rescue.rb:36:in 'ActionController::Rescue#process_action'
+actionpack (8.1.4.1) lib/action_controller/metal/instrumentation.rb:76:in 'block in ActionController::Instrumentation#process_action'
+activesupport (8.1.4.1) lib/active_support/notifications.rb:210:in 'block in ActiveSupport::Notifications.instrument'
+activesupport (8.1.4.1) lib/active_support/notifications/instrumenter.rb:58:in 'ActiveSupport::Notifications::Instrumenter#instrument'
+activesupport (8.1.4.1) lib/active_support/notifications.rb:210:in 'ActiveSupport::Notifications.instrument'
+actionpack (8.1.4.1) lib/action_controller/metal/instrumentation.rb:75:in 'ActionController::Instrumentation#process_action'
+actionpack (8.1.4.1) lib/action_controller/metal/params_wrapper.rb:259:in 'ActionController::ParamsWrapper#process_action'
+activerecord (8.1.4.1) lib/active_record/railties/controller_runtime.rb:39:in 'ActiveRecord::Railties::ControllerRuntime#process_action'
+actionpack (8.1.4.1) lib/abstract_controller/base.rb:154:in 'AbstractController::Base#process'
+actionview (8.1.4.1) lib/action_view/rendering.rb:40:in 'ActionView::Rendering#process'
+actionpack (8.1.4.1) lib/action_controller/metal.rb:252:in 'ActionController::Metal#dispatch'
+actionpack (8.1.4.1) lib/action_controller/metal.rb:335:in 'ActionController::Metal.dispatch'
+actionpack (8.1.4.1) lib/action_dispatch/routing/route_set.rb:65:in 'ActionDispatch::Routing::RouteSet::Dispatcher#dispatch'
+actionpack (8.1.4.1) lib/action_dispatch/routing/route_set.rb:50:in 'ActionDispatch::Routing::RouteSet::Dispatcher#serve'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:35:in 'block in ActionDispatch::Journey::Router#serve'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:86:in 'block in ActionDispatch::Journey::Router#recognize'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:66:in 'Array#each'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:66:in 'ActionDispatch::Journey::Router#recognize'
+actionpack (8.1.4.1) lib/action_dispatch/journey/router.rb:31:in 'ActionDispatch::Journey::Router#serve'
+actionpack (8.1.4.1) lib/action_dispatch/routing/route_set.rb:906:in 'ActionDispatch::Routing::RouteSet#call'
+railties (8.1.4.1) lib/rails/engine/lazy_route_set.rb:93:in 'Rails::Engine::LazyRouteSet#call'
+rack (3.2.9) lib/rack/tempfile_reaper.rb:20:in 'Rack::TempfileReaper#call'
+rack (3.2.9) lib/rack/etag.rb:29:in 'Rack::ETag#call'
+rack (3.2.9) lib/rack/conditional_get.rb:31:in 'Rack::ConditionalGet#call'
+rack (3.2.9) lib/rack/head.rb:15:in 'Rack::Head#call'
+actionpack (8.1.4.1) lib/action_dispatch/http/content_security_policy.rb:38:in 'ActionDispatch::ContentSecurityPolicy::Middleware#call'
+rack-session (2.1.2) lib/rack/session/abstract/id.rb:274:in 'Rack::Session::Abstract::Persisted#context'
+rack-session (2.1.2) lib/rack/session/abstract/id.rb:268:in 'Rack::Session::Abstract::Persisted#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/cookies.rb:723:in 'ActionDispatch::Cookies#call'
+activerecord (8.1.4.1) lib/active_record/migration.rb:671:in 'ActiveRecord::Migration::CheckPending#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/callbacks.rb:31:in 'block in ActionDispatch::Callbacks#call'
+activesupport (8.1.4.1) lib/active_support/callbacks.rb:101:in 'ActiveSupport::Callbacks#run_callbacks'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/callbacks.rb:30:in 'ActionDispatch::Callbacks#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/actionable_exceptions.rb:18:in 'ActionDispatch::ActionableExceptions#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/debug_exceptions.rb:31:in 'ActionDispatch::DebugExceptions#call'
+web-console (4.3.0) lib/web_console/middleware.rb:132:in 'WebConsole::Middleware#call_app'
+web-console (4.3.0) lib/web_console/middleware.rb:28:in 'block in WebConsole::Middleware#call'
+web-console (4.3.0) lib/web_console/middleware.rb:17:in 'Kernel#catch'
+web-console (4.3.0) lib/web_console/middleware.rb:17:in 'WebConsole::Middleware#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/show_exceptions.rb:32:in 'ActionDispatch::ShowExceptions#call'
+railties (8.1.4.1) lib/rails/rack/logger.rb:41:in 'Rails::Rack::Logger#call_app'
+railties (8.1.4.1) lib/rails/rack/logger.rb:29:in 'Rails::Rack::Logger#call'
+propshaft (1.3.2) lib/propshaft/quiet_assets.rb:11:in 'Propshaft::QuietAssets#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/remote_ip.rb:99:in 'ActionDispatch::RemoteIp#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/request_id.rb:34:in 'ActionDispatch::RequestId#call'
+rack (3.2.9) lib/rack/method_override.rb:28:in 'Rack::MethodOverride#call'
+rack (3.2.9) lib/rack/runtime.rb:24:in 'Rack::Runtime#call'
+activesupport (8.1.4.1) lib/active_support/cache/strategy/local_cache_middleware.rb:30:in 'ActiveSupport::Cache::Strategy::LocalCache::Middleware#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:61:in 'block in ActionDispatch::ServerTiming#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:26:in 'ActionDispatch::ServerTiming::Subscriber#collect_events'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/server_timing.rb:60:in 'ActionDispatch::ServerTiming#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+propshaft (1.3.2) lib/propshaft/server.rb:37:in 'Propshaft::Server#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/static.rb:27:in 'ActionDispatch::Static#call'
+rack (3.2.9) lib/rack/sendfile.rb:131:in 'Rack::Sendfile#call'
+actionpack (8.1.4.1) lib/action_dispatch/middleware/host_authorization.rb:144:in 'ActionDispatch::HostAuthorization#call'
+railties (8.1.4.1) lib/rails/engine.rb:534:in 'Rails::Engine#call'
+puma (8.1.4) lib/puma/configuration.rb:313:in 'Puma::Configuration::ConfigMiddleware#call'
+puma (8.1.4) lib/puma/response.rb:82:in 'block in Puma::Response#handle_request'
+puma (8.1.4) lib/puma/thread_pool.rb:445:in 'Puma::ThreadPool#with_force_shutdown'
+puma (8.1.4) lib/puma/response.rb:81:in 'Puma::Response#handle_request'
+puma (8.1.4) lib/puma/server.rb:560:in 'Puma::Server#process_client'
+puma (8.1.4) lib/puma/server.rb:268:in 'block in Puma::Server#run'
+puma (8.1.4) lib/puma/thread_pool.rb:246:in 'block in Puma::ThreadPool#spawn_thread'
+Started GET "/posts/new" for ::1 at 2026-12-12 00:19:46 -0500
+Processing by PostsController#new as HTML
+  [1m[36mUser Load (0.1ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" IS NULL LIMIT 1 /*action='new',application='PrivatePosts',controller='posts'*/[0m
+  ↳ app/controllers/application_controller.rb:8:in 'ApplicationController#current_user'
+Redirected to http://localhost:3000/login
+↳ app/controllers/posts_controller.rb:64:in 'PostsController#require_login'
+Filter chain halted as :require_login rendered or redirected
+Completed 302 Found in 17ms (ActiveRecord: 1.4ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/login" for ::1 at 2026-12-12 00:19:47 -0500
+Processing by SessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering sessions/new.html.erb within layouts/application
+  Rendered sessions/new.html.erb within layouts/application (Duration: 17.9ms | GC: 0.0ms)
+  [1m[36mUser Load (0.1ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" IS NULL LIMIT 1 /*action='new',application='PrivatePosts',controller='sessions'*/[0m
+  ↳ app/controllers/application_controller.rb:8:in 'ApplicationController#current_user'
+  Rendered layout layouts/application.html.erb (Duration: 25.0ms | GC: 0.0ms)
+Completed 200 OK in 37ms (Views: 30.4ms | ActiveRecord: 0.1ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/posts/new" for ::1 at 2026-12-12 00:19:49 -0500
+Processing by PostsController#new as HTML
+  [1m[36mUser Load (0.1ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" IS NULL LIMIT 1 /*action='new',application='PrivatePosts',controller='posts'*/[0m
+  ↳ app/controllers/application_controller.rb:8:in 'ApplicationController#current_user'
+Redirected to http://localhost:3000/login
+↳ app/controllers/posts_controller.rb:64:in 'PostsController#require_login'
+Filter chain halted as :require_login rendered or redirected
+Completed 302 Found in 9ms (ActiveRecord: 0.1ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/login" for ::1 at 2026-12-12 00:19:49 -0500
+Processing by SessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering sessions/new.html.erb within layouts/application
+  Rendered sessions/new.html.erb within layouts/application (Duration: 0.8ms | GC: 0.0ms)
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" IS NULL LIMIT 1 /*action='new',application='PrivatePosts',controller='sessions'*/[0m
+  ↳ app/controllers/application_controller.rb:8:in 'ApplicationController#current_user'
+  Rendered layout layouts/application.html.erb (Duration: 3.2ms | GC: 0.0ms)
+Completed 200 OK in 10ms (Views: 3.6ms | ActiveRecord: 0.1ms (1 query, 0 cached) | GC: 0.0ms)
+
+
