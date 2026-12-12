@@ -8,6 +8,14 @@
     <meta name="mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
+    <% if logged_in? %>
+    <%= link_to "user profile", user_path(current_user) %>
+    <% else %>
+    <%= link_to "login", login_path %>
+    <% end %>
+    <% flash.each do |type, message| %>
+    <p><%= message %></p>
+    <% end %>
 
     <%= yield :head %>
 
